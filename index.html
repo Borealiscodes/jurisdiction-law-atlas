@@ -16,18 +16,23 @@
   header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
   h1 { margin: 0; font-size: 1.15rem; }
   .controls { padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  select, input, button { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 7px 10px; border-radius: 4px; font-size: 0.9rem; }
+  select, input, button { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 7px 10px; border-radius: 4px; font-size: 0.88rem; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--cyan); }
+  .audio-on { border-color: #34d399 !important; color: #34d399 !important; }
   .layout { display: grid; grid-template-columns: 1.2fr 1fr; }
   @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
-  .map-pane { padding: 14px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+  .map-pane { padding: 14px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
   canvas { width: 100%; height: auto; background: #050814; border: 1px solid var(--border); border-radius: 6px; display: block; cursor: pointer; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); padding: 4px 2px; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
   .detail-pane { padding: 14px 16px; }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
   .tag { display: inline-block; font-size: 0.74rem; padding: 2px 7px; border-radius: 999px; background: #0284c7; color: #fff; margin-right: 6px; }
   .tag.domain { background: #334155; }
   .gap-box { border-left: 3px solid var(--crimson); padding-left: 10px; margin: 8px 0; color: #fecdd3; font-size: 0.88rem; }
   .sha { font-family: monospace; font-size: 0.72rem; color: var(--muted); word-break: break-all; margin-top: 6px; }
-  .pill-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .pill-bar { display: flex; flex-wrap: wrap; gap: 6px; }
   .pill-btn { background: #1e293b; border: 1px solid #334155; color: #f8fafc; padding: 5px 10px; border-radius: 999px; font-size: 0.82rem; cursor: pointer; }
   .pill-btn.active { background: #0284c7; border-color: #38bdf8; }
 </style>
@@ -56,11 +61,19 @@
       </select>
     </label>
     <label>Search: <input id="sInput" type="text" placeholder="Filter statute, section, or gap..."></label>
+    <button id="muteBtn" type="button">🔇 Audio: Muted</button>
+    <button id="playAnthemBtn" type="button">🎵 Play Anthem Chiptune</button>
     <button id="resetBtn" type="button">Reset</button>
   </div>
   <div class="layout">
     <div class="map-pane">
       <canvas id="atlasCanvas" width="900" height="440"></canvas>
+      <div class="legend">
+        <span><i class="swatch" style="background:#38bdf8;"></i>Nominal Democratic Backdrop (Dot Matrix)</span>
+        <span><i class="swatch" style="background:#facc15;"></i>Originating Cross-Border Hinge (CA-FED)</span>
+        <span><i class="swatch" style="background:#f43f5e;"></i>Documented Forum Capture / Jus Cogens Drift Node</span>
+        <span><i class="swatch" style="background:#f59e0b;"></i>Cross-Border Handoff Trajectory</span>
+      </div>
       <div class="pill-bar" id="quickPills"></div>
       <div class="card">
         <strong>Cross-Border Nexus Handoff Edges (Iteration 1)</strong>
@@ -76,19 +89,60 @@ const ctx = canvas.getContext("2d");
 const jSelect = document.getElementById("jSelect");
 const lSelect = document.getElementById("lSelect");
 const sInput = document.getElementById("sInput");
+const muteBtn = document.getElementById("muteBtn");
+const playAnthemBtn = document.getElementById("playAnthemBtn");
 const resetBtn = document.getElementById("resetBtn");
 const detailPane = document.getElementById("detailPane");
 const edgeList = document.getElementById("edgeList");
 const quickPills = document.getElementById("quickPills");
 
-const CONTINENTS = [
+// 8-Bit Chiptune Anthem Motifs (Strict Mute-by-Default)
+let isMuted = true;
+let audioCtx = null;
+
+const ANTHEMS = {
+  "US-CT": { name: "Star-Spangled Banner (US)", notes: "392:0.22 330:0.22 262:0.35 330:0.35 392:0.35 523:0.65 659:0.22 587:0.22 523:0.35 330:0.35 370:0.35 392:0.65" },
+  "US-DC": { name: "Star-Spangled Banner (US)", notes: "392:0.22 330:0.22 262:0.35 330:0.35 392:0.35 523:0.65 659:0.22 587:0.22 523:0.35 330:0.35 370:0.35 392:0.65" },
+  "CA-FED": { name: "O Canada (CA)", notes: "440:0.45 523:0.25 523:0.45 349:0.65 392:0.25 440:0.25 466:0.25 523:0.25 587:0.25 392:0.75" },
+  "UK-GB": { name: "God Save the King (UK)", notes: "392:0.35 392:0.35 440:0.35 370:0.50 392:0.20 440:0.35 494:0.35 494:0.35 523:0.35 494:0.50 440:0.20 392:0.35 440:0.35 392:0.35 370:0.35 392:0.70" }
+};
+
+function playAnthem(jid) {
+  if (isMuted) return;
+  const entry = ANTHEMS.hasOwnProperty(jid) ? ANTHEMS[jid] : ANTHEMS["CA-FED"];
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = new AC();
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  let t = audioCtx.currentTime + 0.03;
+  entry.notes.split(" ").forEach(tok => {
+    const parts = tok.split(":");
+    const freq = Number(parts.at(0));
+    const dur = Number(parts.at(1));
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.05, t);
+    gain.gain.exponentialRampToValueAtTime(0.0008, t + dur * 0.92);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + dur);
+    t += dur;
+  });
+}
+
+const CONTINENTS = new Array(
   { color: "#2563eb", coords: "85,72 315,62 340,142 285,198 218,212 172,165 100,132" },
   { color: "#3b82f6", coords: "252,235 338,245 352,352 294,398 262,332" },
   { color: "#38bdf8", coords: "428,82 568,72 588,158 442,168" },
   { color: "#f43f5e", coords: "442,180 558,180 578,322 494,358 438,275" },
   { color: "#e11d48", coords: "585,82 795,92 818,218 632,228 588,160" },
   { color: "#38bdf8", coords: "712,282 818,282 828,358 718,362" }
-].map(c => ({
+).map(c => ({
   color: c.color,
   pts: c.coords.split(" ").map(pair => {
     const p = pair.split(",");
@@ -106,7 +160,7 @@ function pointInPoly(x, y, pts) {
   return inside;
 }
 
-const DOTS = [];
+const DOTS = new Array();
 for (let y = 36; y < 415; y += 9) {
   for (let x = 50; x < 855; x += 9) {
     for (const c of CONTINENTS) {
@@ -121,91 +175,82 @@ function draw() {
 
   for (const d of DOTS) {
     ctx.fillStyle = d.color;
-    ctx.globalAlpha = 0.8;
+    ctx.globalAlpha = 0.82;
     ctx.beginPath();
     ctx.arc(d.x, d.y, 2.4, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.globalAlpha = 1.0;
 
-  const byId = Object.fromEntries(ATLAS.nodes.map(n => [n.id, n]));
+  const byId = Object.fromEntries(ATLAS.nodes.map(n => new Array(n.id, n)));
   const sel = jSelect.value;
 
   for (const e of ATLAS.edges) {
-    const a = byId[e.from], b = byId[e.to];
-    if (!a || !b) continue;
-    const mx = (a.coords.x + b.coords.x) * 0.5;
-    const my = Math.min(a.coords.y, b.coords.y) - 34;
-    ctx.save();
-    ctx.strokeStyle = "#facc15";
-    ctx.lineWidth = 2.2;
-    ctx.setLineDash([6, 4]);
-    ctx.beginPath();
-    ctx.moveTo(a.coords.x, a.coords.y);
-    ctx.quadraticCurveTo(mx, my, b.coords.x, b.coords.y);
-    ctx.stroke();
-    ctx.restore();
-  }
 
-  for (const n of ATLAS.nodes) {
-    const isHinge = n.id === "CA-FED";
-    const isSel = sel === n.id;
-    const col = isHinge ? "#facc15" : "#f43f5e";
-
-    ctx.strokeStyle = isSel ? "#38bdf8" : col;
-    ctx.lineWidth = isSel ? 3 : 1.8;
-    ctx.beginPath();
-    ctx.arc(n.coords.x, n.coords.y, isSel ? 15 : 11, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.fillStyle = col;
-    ctx.beginPath();
-    ctx.arc(n.coords.x, n.coords.y, 6, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.font = "bold 12px monospace";
-    const w = ctx.measureText(n.id).width + 10;
-    ctx.fillStyle = "rgba(7, 11, 25, 0.92)";
-    ctx.fillRect(n.coords.x + 10, n.coords.y - 9, w, 18);
-    ctx.strokeStyle = isSel ? "#38bdf8" : "#64748b";
-    ctx.strokeRect(n.coords.x + 10, n.coords.y - 9, w, 18);
-    ctx.fillStyle = "#f8fafc";
-    ctx.fillText(n.id, n.coords.x + 15, n.coords.y + 4);
-  }
+const a = byId[e.from], b = byId[e.to];
+if (!a || !b) continue;
+const mx = (a.coords.x + b.coords.x) * 0.5;
+const my = Math.min(a.coords.y, b.coords.y) - 34;
+ctx.save();
+ctx.strokeStyle = "#f59e0b";
+ctx.lineWidth = 2.2;
+ctx.setLineDash(new Array(6, 4));
+ctx.beginPath();
+ctx.moveTo(a.coords.x, a.coords.y);
+ctx.quadraticCurveTo(mx, my, b.coords.x, b.coords.y);
+ctx.stroke();
+ctx.restore();
 }
-
+for (const n of ATLAS.nodes) {
+const isHinge = n.id === "CA-FED";
+const isSel = sel === n.id;
+const col = isHinge ? "#facc15" : "#f43f5e";
+ctx.strokeStyle = isSel ? "#38bdf8" : col;
+ctx.lineWidth = isSel ? 3 : 1.8;
+ctx.beginPath();
+ctx.arc(n.coords.x, n.coords.y, isSel ? 15 : 11, 0, Math.PI * 2);
+ctx.stroke();
+ctx.fillStyle = col;
+ctx.beginPath();
+ctx.arc(n.coords.x, n.coords.y, 6, 0, Math.PI * 2);
+ctx.fill();
+ctx.font = "bold 12px monospace";
+const w = ctx.measureText(n.id).width + 10;
+ctx.fillStyle = "rgba(7, 11, 25, 0.92)";
+ctx.fillRect(n.coords.x + 10, n.coords.y - 9, w, 18);
+ctx.strokeStyle = isSel ? "#38bdf8" : "#64748b";
+ctx.strokeRect(n.coords.x + 10, n.coords.y - 9, w, 18);
+ctx.fillStyle = "#f8fafc";
+ctx.fillText(n.id, n.coords.x + 15, n.coords.y + 4);
+}
+}
 function render() {
-  const selJ = jSelect.value;
-  const selL = lSelect.value;
-  const q = sInput.value.trim().toLowerCase();
-
-  document.querySelectorAll(".pill-btn").forEach(b => {
-    b.classList.toggle("active", b.dataset.jid === selJ);
-  });
-
-  detailPane.innerHTML = "";
-  const nodes = ATLAS.nodes.filter(n => selJ === "ALL" || n.id === selJ);
-
-  nodes.forEach(n => {
-    const stats = n.statutes.filter(st => {
-      const lOk = selL === "ALL" || st.layer === selL;
-      const blob = (st.code + " " + st.summary + " " + st.domain).toLowerCase();
-      return lOk && (!q || blob.includes(q));
-    });
-    if (stats.length === 0 && (q || selL !== "ALL")) return;
-
-    const card = document.createElement("div");
-    card.className = "card";
-    let h = "<h2 style=margin:0;font-size:1.08rem>" + n.name + " (" + n.id + ")</h2>";
-    h += "<div style=color:#38bdf8;font-size:0.84rem;margin-bottom:10px>" + n.role + "</div>";
-    h += "<strong>Documented Institutional &amp; Forum Gaps:</strong>";
-    n.documented_gaps.forEach(g => { h += "<div class=gap-box>" + g + "</div>"; });
-    h += "<div style=margin-top:12px><strong>Indexed Statutory &amp; Treaty Provisions (" + stats.length + "):</strong></div>";
-    stats.forEach(st => {
-      h += "<div style=border-top:1px solid #1e2d52;padding-top:8px;margin-top:8px>";
-      h += "<span class=tag>" + st.layer + "</span><span class=tag domain>" + st.domain + "</span>";
-      h += "<div style=font-weight:bold;margin-top:4px>" + st.code + "</div>";
-
+const selJ = jSelect.value;
+const selL = lSelect.value;
+const q = sInput.value.trim().toLowerCase();
+document.querySelectorAll(".pill-btn").forEach(b => {
+b.classList.toggle("active", b.dataset.jid === selJ);
+});
+detailPane.innerHTML = "";
+const nodes = ATLAS.nodes.filter(n => selJ === "ALL" || n.id === selJ);
+nodes.forEach(n => {
+const stats = n.statutes.filter(st => {
+const lOk = selL === "ALL" || st.layer === selL;
+const blob = (st.code + " " + st.summary + " " + st.domain).toLowerCase();
+return lOk && (!q || blob.includes(q));
+});
+if (stats.length === 0 && (q || selL !== "ALL")) return;
+const card = document.createElement("div");
+card.className = "card";
+let h = "" + n.name + " (" + n.id + ")";
+h += "" + n.role + "";
+h += "Documented Institutional & Forum Gaps:";
+n.documented_gaps.forEach(g => { h += "" + g + ""; });
+h += "Indexed Statutory & Treaty Provisions (" + stats.length + "):";
+stats.forEach(st => {
+h += "<div style=border-top:1px solid #1e2d52;padding-top:8px;margin-top:8px>";
+h += "" + st.layer + "" + st.domain + "";
+h += "" + st.code + "";
 h += "" + st.summary + "";
 h += "SHA-256: " + st.sha256 + "";
 });
@@ -236,7 +281,7 @@ pill.type = "button";
 pill.className = "pill-btn";
 pill.dataset.jid = n.id;
 pill.textContent = n.id;
-pill.onclick = () => { jSelect.value = n.id; render(); };
+pill.onclick = () => { jSelect.value = n.id; render(); playAnthem(n.id); };
 quickPills.appendChild(pill);
 });
 ATLAS.edges.forEach(e => {
@@ -254,9 +299,24 @@ if (Math.hypot(cx - n.coords.x, cy - n.coords.y) <= 24) { hit = n; break; }
 }
 jSelect.value = hit ? hit.id : "ALL";
 render();
+if (hit) playAnthem(hit.id);
 });
+muteBtn.onclick = () => {
+isMuted = !isMuted;
+muteBtn.textContent = isMuted ? "🔇 Audio: Muted" : "🔊 Audio: Unmuted";
+muteBtn.classList.toggle("audio-on", !isMuted);
+};
+playAnthemBtn.onclick = () => {
+const sel = jSelect.value === "ALL" ? "CA-FED" : jSelect.value;
+if (isMuted) {
+isMuted = false;
+muteBtn.textContent = "🔊 Audio: Unmuted";
+muteBtn.classList.add("audio-on");
+}
+playAnthem(sel);
+};
 resetBtn.onclick = () => { jSelect.value = "ALL"; lSelect.value = "ALL"; sInput.value = ""; render(); };
-jSelect.onchange = render;
+jSelect.onchange = () => { render(); if (jSelect.value !== "ALL") playAnthem(jSelect.value); };
 lSelect.onchange = render;
 sInput.oninput = render;
 render();
