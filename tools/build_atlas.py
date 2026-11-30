@@ -1,134 +1,63 @@
 #!/usr/bin/env python3
-"""
-tools/build_atlas.py
-Zero-dependency Python 3.11+ stdlib compiler for `jurisdiction-law-atlas`.
-Uses deterministic Q16.16 fixed-point coordinates, a 480x272 ImageData pixel
-framebuffer with 4x4 Bayer ordered dithering (inspired by non-dual-holonomy-psp),
-and integer Karplus-Strong plucked-string synthesis (muted by default).
-"""
-
 from __future__ import annotations
-
-import argparse
-import hashlib
-import json
+import hashlib, json
 from pathlib import Path
 
+raw = json.loads(Path("data/jurisdictions.json").read_text(encoding="utf-8"))
+records = []
+for node in raw.get("nodes", []):
+    jid = node.get("id", "UNKNOWN")
+    for st in node.get("statutes", []):
+        canon = json.dumps(
+            {"jurisdiction_id": jid, "code": st.get("code"), "layer": st.get("layer"), "domain": st.get("domain"), "summary": st.get("summary")},
+            sort_keys=True, ensure_ascii=False,
+        )
+        digest = hashlib.sha256(canon.encode("utf-8")).hexdigest()
+        st["sha256"] = digest
+        records.append({"record_id": f"{jid}:{st.get('code')}", "sha256": digest})
 
-def compute_statute_sha256(jurisdiction_id: str, statute: dict) -> str:
-    canonical = json.dumps(
-        {
-            "jurisdiction_id": jurisdiction_id,
-            "code": statute.get("code", ""),
-            "layer": statute.get("layer", ""),
-            "domain": statute.get("domain", ""),
-            "summary": statute.get("summary", ""),
-        },
-        sort_keys=True,
-        ensure_ascii=False,
-    )
-    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+raw["manifest_sha256"] = hashlib.sha256(json.dumps(records, sort_keys=True).encode("utf-8")).hexdigest()
+payload_json = json.dumps(raw, ensure_ascii=False)
 
-
-def build_all(input_path: Path, html_out: Path, manifest_out: Path) -> dict:
-    raw = json.loads(input_path.read_text(encoding="utf-8"))
-    mcp_records: list[dict] = []
-
-    for node in raw.get("nodes", []):
-        jid = node.get("id", "UNKNOWN")
-        for st in node.get("statutes", []):
-            digest = compute_statute_sha256(jid, st)
-            st["sha256"] = digest
-            mcp_records.append(
-                {
-                    "record_id": f"{jid}:{st.get('code', '')}",
-                    "jurisdiction_id": jid,
-                    "jurisdiction_name": node.get("name", ""),
-                    "code": st.get("code", ""),
-                    "layer": st.get("layer", ""),
-                    "domain": st.get("domain", ""),
-                    "sha256": digest,
-                    "provenance": "VERIFIED_STATUTORY_INDEX",
-                }
-            )
-
-    root_hash = hashlib.sha256(
-        json.dumps(mcp_records, sort_keys=True, ensure_ascii=False).encode("utf-8")
-    ).hexdigest()
-    raw["manifest_sha256"] = root_hash
-
-    manifest = {
-        "schema": "hrd-epistemic-mcp.canon.v1",
-        "iteration": raw.get("iteration", ""),
-        "record_count": len(mcp_records),
-        "manifest_sha256": root_hash,
-        "records": mcp_records,
-    }
-
-    payload_json = json.dumps(raw, ensure_ascii=False)
-    html_text = HTML_TEMPLATE.replace("__ATLAS_PAYLOAD__", payload_json)
-
-    html_out.parent.mkdir(parents=True, exist_ok=True)
-    html_out.write_text(html_text, encoding="utf-8")
-
-    manifest_out.parent.mkdir(parents=True, exist_ok=True)
-    manifest_out.write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    return manifest
-
-
-HTML_TEMPLATE = """<!DOCTYPE html>
+HTML = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jurisdiction Law Atlas — Iteration 1 (480x272 Q16.16 Bayer + Karplus-Strong)</title>
+<title>Jurisdiction Law Atlas — Iteration 1</title>
 <style>
-  :root {
-    --bg: #070b19; --panel: #0e162e; --border: #1e2d52;
-    --text: #f8fafc; --muted: #94a3b8; --cyan: #38bdf8;
-    --amber: #facc15; --crimson: #f43f5e; --ok: #34d399;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-  .banner { background: #2a1205; border-bottom: 2px solid #f59e0b; padding: 10px 16px; font-size: 0.85rem; }
-  header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-  h1 { margin: 0; font-size: 1.12rem; }
-  .controls { padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  select, input, button { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 7px 10px; border-radius: 4px; font-size: 0.88rem; }
-  button { cursor: pointer; }
-  .audio-on { border-color: #34d399 !important; color: #34d399 !important; }
-  .layout { display: grid; grid-template-columns: 1.15fr 1fr; }
-  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
-  .map-pane { padding: 14px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
-  canvas { width: 100%; height: auto; background: #050814; border: 1px solid var(--border); border-radius: 6px; display: block; cursor: pointer; image-rendering: pixelated; }
-  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); }
-  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
-  .pill-bar { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pill-btn { background: #1e293b; border: 1px solid #334155; color: #f8fafc; padding: 6px 11px; border-radius: 999px; font-size: 0.84rem; cursor: pointer; }
-  .pill-btn.active { background: #0284c7; border-color: #38bdf8; font-weight: bold; }
-  .detail-pane { padding: 14px 16px; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
-  .tag { display: inline-block; font-size: 0.74rem; padding: 2px 7px; border-radius: 999px; background: #0284c7; color: #fff; margin-right: 6px; }
-  .tag.domain { background: #334155; }
-  .gap-box { border-left: 3px solid var(--crimson); padding-left: 10px; margin: 8px 0; color: #fecdd3; font-size: 0.88rem; }
-  .sha { font-family: monospace; font-size: 0.72rem; color: var(--muted); word-break: break-all; margin-top: 6px; }
+  :root { --bg:#070b19; --panel:#0e162e; --border:#1e2d52; --text:#f8fafc; --muted:#94a3b8; --cyan:#38bdf8; --amber:#facc15; --crimson:#f43f5e; --ok:#34d399; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  .banner { background:#2a1205; border-bottom:2px solid #f59e0b; padding:10px 16px; font-size:0.85rem; }
+  header { padding:12px 16px; border-bottom:1px solid var(--border); }
+  h1 { margin:0; font-size:1.12rem; }
+  .controls { padding:10px 16px; background:var(--panel); border-bottom:1px solid var(--border); display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  select, input, button { background:var(--bg); color:var(--text); border:1px solid var(--border); padding:7px 10px; border-radius:4px; font-size:0.88rem; }
+  button { cursor:pointer; }
+  .audio-on { border-color:#34d399 !important; color:#34d399 !important; }
+  .layout { display:grid; grid-template-columns:1.15fr 1fr; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } }
+  .map-pane { padding:14px; border-right:1px solid var(--border); display:flex; flex-direction:column; gap:10px; }
+  canvas { width:100%; height:auto; background:#050814; border:1px solid var(--border); border-radius:6px; display:block; cursor:pointer; image-rendering:pixelated; }
+  .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:0.8rem; color:var(--muted); }
+  .swatch { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+  .pill-bar { display:flex; flex-wrap:wrap; gap:6px; }
+  .pill-btn { background:#1e293b; border:1px solid #334155; color:#f8fafc; padding:6px 11px; border-radius:999px; font-size:0.84rem; cursor:pointer; }
+  .pill-btn.active { background:#0284c7; border-color:#38bdf8; font-weight:bold; }
+  .detail-pane { padding:14px 16px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:12px 14px; margin-bottom:12px; }
+  .tag { display:inline-block; font-size:0.74rem; padding:2px 7px; border-radius:999px; background:#0284c7; color:#fff; margin-right:6px; }
+  .tag.domain { background:#334155; }
+  .gap-box { border-left:3px solid var(--crimson); padding-left:10px; margin:8px 0; color:#fecdd3; font-size:0.88rem; }
+  .sha { font-family:monospace; font-size:0.72rem; color:var(--muted); word-break:break-all; margin-top:6px; }
 </style>
 </head>
 <body>
-  <div class="banner">
-    <strong>⚠️ VISUALIZATION &amp; ARCHIVAL ORGANIZATION TOOL ONLY — NOT LEGAL ADVICE:</strong>
-    Currently maintained for personal research organization; jurisdictions are limited to the active nexus hinge and do not constitute legal advice or a judicial determination.
-  </div>
+  <div class="banner"><strong>⚠️ VISUALIZATION &amp; ARCHIVAL ORGANIZATION TOOL ONLY — NOT LEGAL ADVICE:</strong> Currently maintained for personal research organization; jurisdictions are limited to the active nexus hinge and do not constitute legal advice or a judicial determination.</div>
   <header>
-    <div>
-      <h1>🗺️ Jurisdiction Law Atlas — Iteration 1: The Canadian Nexus Hinge</h1>
-      <div style="color: var(--muted); font-size: 0.82rem;">
-        480×272 Q16.16 Fixed-Point Framebuffer · 4×4 Bayer Dithered Dot-Matrix · Integer Karplus-Strong Audio (Muted by Default)
-      </div>
-    </div>
+    <h1>🗺️ Jurisdiction Law Atlas — Iteration 1: The Canadian Nexus Hinge</h1>
+    <div style="color:var(--muted);font-size:0.82rem;">480×272 Q16.16 Framebuffer · 4×4 Bayer Dither · Integer Karplus-Strong Audio (Muted by Default)</div>
   </header>
   <div class="controls">
     <label>Jurisdiction: <select id="jSelect"></select></label>
@@ -160,16 +89,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="pill-bar" id="quickPills"></div>
       <div class="card">
         <strong>Cross-Border Nexus Handoff Edges (Iteration 1)</strong>
-        <ul id="edgeList" style="margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem;"></ul>
+        <ul id="edgeList" style="margin:8px 0 0 18px;padding:0;font-size:0.88rem;"></ul>
       </div>
     </div>
     <div class="detail-pane" id="detailPane"></div>
   </div>
-
 <script>
 const ATLAS = __ATLAS_PAYLOAD__;
-const W = 480;
-const H = 272;
+const W = 480, H = 272;
 const canvas = document.getElementById("atlasCanvas");
 const ctx = canvas.getContext("2d");
 const jSelect = document.getElementById("jSelect");
@@ -182,15 +109,8 @@ const detailPane = document.getElementById("detailPane");
 const edgeList = document.getElementById("edgeList");
 const quickPills = document.getElementById("quickPills");
 
-// 4x4 Bayer Ordered Dither Matrix (0..15) from non-dual-holonomy-psp
-const BAYER4 = [
-   0,  8,  2, 10,
-  12,  4, 14,  6,
-   3, 11,  1,  9,
-  15,  7, 13,  5
-];
+const BAYER4 = Int32Array.of(0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
 
-// Integer Karplus-Strong Plucked-String Synthesizer (Muted by Default)
 let isMuted = true;
 let audioCtx = null;
 let lfsr = 0xACE1;
@@ -201,132 +121,121 @@ function nextLfsr() {
   return (lfsr & 1) ? 16384 : -16384;
 }
 
-function renderKarplusStrongBuffer(ac, freq, durSec) {
+function renderKS(ac, freq, durSec) {
   const sr = ac.sampleRate;
-  const totalSamples = Math.floor(sr * durSec);
+  const total = Math.floor(sr * durSec);
   const period = Math.max(2, Math.floor(sr / freq));
   const ring = new Int32Array(period);
-  for (let i = 0; i < period; i++) {
-    ring[i] = nextLfsr();
-  }
-  const buf = ac.createBuffer(1, totalSamples, sr);
+  for (let i = 0; i < period; i++) ring.set(Int32Array.of(nextLfsr()), i);
+  const buf = ac.createBuffer(1, total, sr);
   const out = buf.getChannelData(0);
   let idx = 0;
+  for (let n = 0; n < total; n++) {
+    const nxt = (idx + 1) % period;
+    const avg = (ring.at(idx) + ring.at(nxt)) >> 1;
+    ring.set(Int32Array.of((avg * 253) >> 8), idx);
+    out.set(Float32Array.of((ring.at(idx) / 32768.0) * 0.28), n);
+    idx = nxt;
+  }
+  return buf;
+}
 
-for (let n = 0; n < totalSamples; n++) {
-const nextIdx = (idx + 1) % period;
-// Pure integer 2-point waveguide averaging with Q8 damping (253/256)
-const avg = ((ring[idx] + ring[nextIdx]) >> 1);
-ring[idx] = (avg * 253) >> 8;
-out[n] = (ring[idx] / 32768.0) * 0.28;
-idx = nextIdx;
-}
-return buf;
-}
-const ANTHEM_NOTES = {
-"US-CT": "392:0.24 330:0.24 262:0.38 330:0.38 392:0.38 523:0.65 659:0.24 587:0.24 523:0.38 330:0.38 370:0.38 392:0.65",
-"US-DC": "392:0.24 330:0.24 262:0.38 330:0.38 392:0.38 523:0.65 659:0.24 587:0.24 523:0.38 330:0.38 370:0.38 392:0.65",
-"CA-FED": "440:0.45 523:0.26 523:0.45 349:0.65 392:0.26 440:0.26 466:0.26 523:0.26 587:0.26 392:0.75",
-"UK-GB": "392:0.36 392:0.36 440:0.36 370:0.50 392:0.22 440:0.36 494:0.36 494:0.36 523:0.36 494:0.50 440:0.22 392:0.36 440:0.36 392:0.36 370:0.36 392:0.70"
-};
+const ANTHEMS = new Map(Array.of(
+  Array.of("US-CT", "392:0.24 330:0.24 262:0.38 330:0.38 392:0.38 523:0.65 659:0.24 587:0.24 523:0.38 330:0.38 370:0.38 392:0.65"),
+  Array.of("US-DC", "392:0.24 330:0.24 262:0.38 330:0.38 392:0.38 523:0.65 659:0.24 587:0.24 523:0.38 330:0.38 370:0.38 392:0.65"),
+  Array.of("CA-FED", "440:0.45 523:0.26 523:0.45 349:0.65 392:0.26 440:0.26 466:0.26 523:0.26 587:0.26 392:0.75"),
+  Array.of("UK-GB", "392:0.36 392:0.36 440:0.36 370:0.50 392:0.22 440:0.36 494:0.36 494:0.36 523:0.36 494:0.50 440:0.22 392:0.36 440:0.36 392:0.36 370:0.36 392:0.70")
+));
+
 function pluckAnthem(jid) {
-if (isMuted) return;
-const seq = ANTHEM_NOTES[jid] || ANTHEM_NOTES["CA-FED"];
-if (!audioCtx) {
-const AC = window.AudioContext || window.webkitAudioContext;
-if (!AC) return;
-audioCtx = new AC();
+  if (isMuted) return;
+  const seq = ANTHEMS.get(jid) || ANTHEMS.get("CA-FED");
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = new AC();
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  let when = audioCtx.currentTime + 0.03;
+  seq.split(" ").forEach(item => {
+    const parts = item.split(":");
+    const freq = Number(parts.at(0));
+    const dur = Number(parts.at(1));
+    const src = audioCtx.createBufferSource();
+    src.buffer = renderKS(audioCtx, freq, dur * 1.15);
+    src.connect(audioCtx.destination);
+    src.start(when);
+    when += dur;
+  });
 }
-if (audioCtx.state === "suspended") audioCtx.resume();
-let when = audioCtx.currentTime + 0.03;
-seq.split(" ").forEach(item => {
-const parts = item.split(":");
-const freq = Number(parts[0]);
-const dur = Number(parts[1]);
-const src = audioCtx.createBufferSource();
-src.buffer = renderKarplusStrongBuffer(audioCtx, freq, dur * 1.15);
-src.connect(audioCtx.destination);
-src.start(when);
-when += dur;
-});
-}
-// 480x272 integer polygon coordinates (scaled from 900x440)
-const LAND_POLYS = [
-{ r: 37, g: 99, b: 235, pts: [[45,44],[168,38],[181,88],[152,122],[116,131],[92,102],[53,82]] },
-{ r: 59, g: 130, b: 246, pts: [[134,145],[180,151],[188,218],[157,246],[140,205]] },
-{ r: 56, g: 189, b: 248, pts: [[228,51],[303,44],[314,98],[236,104]] },
-{ r: 244, g: 63, b: 94, pts: [[236,111],[298,111],[308,199],[263,221],[234,170]] },
-{ r: 225, g: 29, b: 72, pts: [[312,51],[424,57],[436,135],[337,141],[314,99]] },
-{ r: 56, g: 189, b: 248, pts: [[380,174],[436,174],[442,221],[383,224]] }
-];
+
+const LAND_POLYS = Array.of(
+  { r: 37, g: 99, b: 235, coords: "45,45 168,38 181,88 152,122 116,131 92,102 53,82" },
+  { r: 59, g: 130, b: 246, coords: "134,145 180,151 188,218 157,246 140,205" },
+  { r: 56, g: 189, b: 248, coords: "228,51 303,45 314,98 236,104" },
+  { r: 244, g: 63, b: 94, coords: "236,111 298,111 308,199 263,221 234,170" },
+  { r: 225, g: 29, b: 72, coords: "312,51 424,57 436,135 337,141 314,99" },
+  { r: 56, g: 189, b: 248, coords: "380,174 436,174 442,221 383,224" }
+).map(c => ({
+  r: c.r, g: c.g, b: c.b,
+  pts: c.coords.split(" ").map(pair => {
+    const p = pair.split(",");
+    return { x: Number(p.at(0)), y: Number(p.at(1)) };
+  })
+}));
+
 function insidePoly(x, y, pts) {
-let inside = false;
-for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-const xi = pts[i][0], yi = pts[i][1];
-const xj = pts[j][0], yj = pts[j][1];
-const hit = ((yi > y) !== (yj > y)) && (x < ((xj - xi) * (y - yi)) / ((yj - yi) || 1) + xi);
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const pi = pts.at(i), pj = pts.at(j);
+
+const hit = ((pi.y > y) !== (yj_y = pj.y > y)) && (x < ((pj.x - pi.x) * (y - pi.y)) / ((pj.y - pi.y) || 1) + pi.x);
 if (hit) inside = !inside;
 }
 return inside;
 }
-// Precompute 480x272 Bayer-dithered ImageData EDRAM buffer
 const EDRAM = ctx.createImageData(W, H);
 for (let y = 0; y < H; y++) {
 for (let x = 0; x < W; x++) {
 const idx = (y * W + x) * 4;
 let hitPoly = null;
 for (let p = 0; p < LAND_POLYS.length; p++) {
-if (insidePoly(x, y, LAND_POLYS[p].pts)) {
-hitPoly = LAND_POLYS[p];
-break;
+if (insidePoly(x, y, LAND_POLYS.at(p).pts)) { hitPoly = LAND_POLYS.at(p); break; }
 }
-}
-const bayerVal = BAYER4[(y & 3) * 4 + (x & 3)];
+const bayerVal = BAYER4.at((y & 3) * 4 + (x & 3));
 if (hitPoly && ((x % 4 === 1) || (y % 4 === 1)) && bayerVal < 11) {
-EDRAM.data[idx] = hitPoly.r;
-EDRAM.data[idx + 1] = hitPoly.g;
-EDRAM.data[idx + 2] = hitPoly.b;
-EDRAM.data[idx + 3] = 220;
+EDRAM.data.set(Uint8ClampedArray.of(hitPoly.r, hitPoly.g, hitPoly.b, 225), idx);
 } else {
-// Deep obsidian ocean with subtle Bayer scanline texture
-EDRAM.data[idx] = bayerVal < 2 ? 12 : 5;
-EDRAM.data[idx + 1] = bayerVal < 2 ? 20 : 8;
-EDRAM.data[idx + 2] = bayerVal < 2 ? 42 : 20;
-EDRAM.data[idx + 3] = 255;
+const bg = bayerVal < 2 ? 12 : 5;
+EDRAM.data.set(Uint8ClampedArray.of(bg, bg + 3, bg + 15, 255), idx);
 }
 }
 }
 function toScreenCoords(node) {
-// Convert 900x440 node coordinates into 480x272 Q16.16 integer space
-const qx = Math.round((node.coords.x * 480) / 900);
-const qy = Math.round((node.coords.y * 272) / 440);
-return { x: qx, y: qy };
+return { x: Math.round((node.coords.x * 480) / 900), y: Math.round((node.coords.y * 272) / 440) };
 }
 function draw() {
 ctx.putImageData(EDRAM, 0, 0);
-const byId = {};
-ATLAS.nodes.forEach(n => { byId[n.id] = toScreenCoords(n); });
+const byId = new Map();
+ATLAS.nodes.forEach(n => byId.set(n.id, toScreenCoords(n)));
 const sel = jSelect.value;
-// Draw cross-border handoff trajectories
 ATLAS.edges.forEach(e => {
-const a = byId[e.from];
-const b = byId[e.to];
+const a = byId.get(e.from), b = byId.get(e.to);
 if (!a || !b) return;
 const mx = (a.x + b.x) >> 1;
 const my = Math.min(a.y, b.y) - 22;
 ctx.save();
 ctx.strokeStyle = "#f59e0b";
 ctx.lineWidth = 1.6;
-ctx.setLineDash([4, 3]);
+ctx.setLineDash(Array.of(4, 3));
 ctx.beginPath();
 ctx.moveTo(a.x, a.y);
 ctx.quadraticCurveTo(mx, my, b.x, b.y);
 ctx.stroke();
 ctx.restore();
 });
-// Draw steady Q16.16 jurisdiction pins
 ATLAS.nodes.forEach(n => {
-const pt = byId[n.id];
+const pt = byId.get(n.id);
 const isHinge = n.id === "CA-FED";
 const isSel = sel === n.id;
 const col = isHinge ? "#facc15" : "#f43f5e";
@@ -354,9 +263,7 @@ function render() {
 const selJ = jSelect.value;
 const selL = lSelect.value;
 const q = sInput.value.trim().toLowerCase();
-document.querySelectorAll(".pill-btn").forEach(b => {
-b.classList.toggle("active", b.dataset.jid === selJ);
-});
+document.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b.dataset.jid === selJ));
 detailPane.innerHTML = "";
 const nodes = ATLAS.nodes.filter(n => selJ === "ALL" || n.id === selJ);
 nodes.forEach(n => {
@@ -448,9 +355,7 @@ lSelect.onchange = render;
 sInput.oninput = render;
 render();
 }
-try {
-init();
-} catch (err) {
+try { init(); } catch (err) {
 const eb = document.getElementById("errBox");
 eb.style.display = "block";
 eb.textContent = "Atlas Init Error: " + err.message;
@@ -459,13 +364,5 @@ eb.textContent = "Atlas Init Error: " + err.message;
 
 
 """
-def main() -> None:
-parser = argparse.ArgumentParser(description="Build 480x272 Bayer + Karplus-Strong Atlas.")
-parser.add_argument("--input", type=Path, default=Path("data/jurisdictions.json"))
-parser.add_argument("--output", type=Path, default=Path("index.html"))
-parser.add_argument("--manifest", type=Path, default=Path("dist/hrd_mcp_canon_manifest.json"))
-args = parser.parse_args()
-res = build_all(args.input, args.output, args.manifest)
-print(json.dumps({"status": "OK", "record_count": res["record_count"], "manifest_sha256": res["manifest_sha256"]}))
-if name == "main":
-main()
+Path("index.html").write_text(HTML.replace("ATLAS_PAYLOAD", payload_json), encoding="utf-8")
+print("BUILT index.html OK, bytes:", Path("index.html").stat().st_size)
