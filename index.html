@@ -16,7 +16,7 @@
   header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
   h1 { margin: 0; font-size: 1.15rem; }
   .controls { padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  select, input, button { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 7px 10px; border-radius: 4px; font-size: 0.88rem; }
+  select, input, button { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 7px 10px; border-radius: 4px; font-size: 0.9rem; }
   button { cursor: pointer; }
   button:hover { border-color: var(--cyan); }
   .audio-on { border-color: #34d399 !important; color: #34d399 !important; }
@@ -65,6 +65,7 @@
     <button id="playAnthemBtn" type="button">🎵 Play Anthem Chiptune</button>
     <button id="resetBtn" type="button">Reset</button>
   </div>
+  <div id="errBox" style="display:none;background:#7f1d1d;color:#fff;padding:10px 16px;font-family:monospace;"></div>
   <div class="layout">
     <div class="map-pane">
       <canvas id="atlasCanvas" width="900" height="440"></canvas>
@@ -96,20 +97,19 @@ const detailPane = document.getElementById("detailPane");
 const edgeList = document.getElementById("edgeList");
 const quickPills = document.getElementById("quickPills");
 
-// 8-Bit Chiptune Anthem Motifs (Strict Mute-by-Default)
 let isMuted = true;
 let audioCtx = null;
 
-const ANTHEMS = {
-  "US-CT": { name: "Star-Spangled Banner (US)", notes: "392:0.22 330:0.22 262:0.35 330:0.35 392:0.35 523:0.65 659:0.22 587:0.22 523:0.35 330:0.35 370:0.35 392:0.65" },
-  "US-DC": { name: "Star-Spangled Banner (US)", notes: "392:0.22 330:0.22 262:0.35 330:0.35 392:0.35 523:0.65 659:0.22 587:0.22 523:0.35 330:0.35 370:0.35 392:0.65" },
-  "CA-FED": { name: "O Canada (CA)", notes: "440:0.45 523:0.25 523:0.45 349:0.65 392:0.25 440:0.25 466:0.25 523:0.25 587:0.25 392:0.75" },
-  "UK-GB": { name: "God Save the King (UK)", notes: "392:0.35 392:0.35 440:0.35 370:0.50 392:0.20 440:0.35 494:0.35 494:0.35 523:0.35 494:0.50 440:0.20 392:0.35 440:0.35 392:0.35 370:0.35 392:0.70" }
-};
+const ANTHEM_MAP = new Map(new Array(
+  new Array("US-CT", "392:0.22 330:0.22 262:0.35 330:0.35 392:0.35 523:0.65 659:0.22 587:0.22 523:0.35 330:0.35 370:0.35 392:0.65"),
+  new Array("US-DC", "392:0.22 330:0.22 262:0.35 330:0.35 392:0.35 523:0.65 659:0.22 587:0.22 523:0.35 330:0.35 370:0.35 392:0.65"),
+  new Array("CA-FED", "440:0.45 523:0.25 523:0.45 349:0.65 392:0.25 440:0.25 466:0.25 523:0.25 587:0.25 392:0.75"),
+  new Array("UK-GB", "392:0.35 392:0.35 440:0.35 370:0.50 392:0.20 440:0.35 494:0.35 494:0.35 523:0.35 494:0.50 440:0.20 392:0.35 440:0.35 392:0.35 370:0.35 392:0.70")
+));
 
 function playAnthem(jid) {
   if (isMuted) return;
-  const entry = ANTHEMS.hasOwnProperty(jid) ? ANTHEMS[jid] : ANTHEMS["CA-FED"];
+  const notes = ANTHEM_MAP.get(jid) || ANTHEM_MAP.get("CA-FED");
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
@@ -117,7 +117,7 @@ function playAnthem(jid) {
   }
   if (audioCtx.state === "suspended") audioCtx.resume();
   let t = audioCtx.currentTime + 0.03;
-  entry.notes.split(" ").forEach(tok => {
+  notes.split(" ").forEach(tok => {
     const parts = tok.split(":");
     const freq = Number(parts.at(0));
     const dur = Number(parts.at(1));
@@ -182,13 +182,13 @@ function draw() {
   }
   ctx.globalAlpha = 1.0;
 
-  const byId = Object.fromEntries(ATLAS.nodes.map(n => new Array(n.id, n)));
+  const byId = new Map(ATLAS.nodes.map(n => new Array(n.id, n)));
   const sel = jSelect.value;
 
   for (const e of ATLAS.edges) {
+    const a = byId.get(e.from), b = byId.get(e.to);
+    if (!a || !b) continue;
 
-const a = byId[e.from], b = byId[e.to];
-if (!a || !b) continue;
 const mx = (a.coords.x + b.coords.x) * 0.5;
 const my = Math.min(a.coords.y, b.coords.y) - 34;
 ctx.save();
@@ -321,7 +321,13 @@ lSelect.onchange = render;
 sInput.oninput = render;
 render();
 }
+try {
 init();
+} catch (err) {
+const eb = document.getElementById("errBox");
+eb.style.display = "block";
+eb.textContent = "Atlas Init Error: " + err.message;
+}
 
 
 
