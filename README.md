@@ -1,81 +1,98 @@
-## ⚠️ Important Scope, Visualization-Only & Non-Legal-Advice Disclaimer
-
-**Read This First:**
-1. **Visualization & Archival Organization Tool Only:** This repository (`jurisdiction-law-atlas`) is an **offline, comparative legal visualization and indexing tool** designed to organize public constitutional provisions, international human rights treaties, statutory non-refoulement rules, and criminal/civil neglect statutes across jurisdictions.
-2. **Active Personal Research Use & Limited Jurisdictional Scope:** This tool is currently maintained and used personally by the author to organize statutory texts relevant to active comparative human rights research. Consequently, **available jurisdictions and statutory entries are currently limited to the specific jurisdictions and legal issues under examination** rather than representing an exhaustive global legal database.
-3. **Not Legal Advice or Adjudication:** Nothing in this software, its map interface, or its JSON datasets constitutes legal advice, formal legal representation, or a judicial determination of rights or liability. Users facing urgent protection, medical, or asylum proceedings must verify all statutory text against official government gazettes and consult qualified legal counsel where available.
-4. **Human-in-the-Loop (HITL) Epistemic Guardrail:** Consistent with [`Borealiscodes/hrd-epistemic-mcp`](https://github.com), every statutory record is sealed with a `SHA-256` digest so external AI tools can look up exact citations deterministically—halting on `[UNESTABLISHED]` rather than hallucinating legal provisions.
-
-
----
-
 # 🗺️ Jurisdiction Law Atlas (`jurisdiction-law-atlas`)
 
-**Offline Interactive World Map & SHA-256 Statutory Index for Constitutional Law, Non-Refoulement, International Treaties, and Vulnerable Adult Neglect Statutes**
+**Offline Stippled Dot-Matrix World Map & `SHA-256` Statutory Index for Constitutional Law, Non-Refoulement, International Treaties, and Vulnerable Adult Neglect Statutes**
 
-**Companion Repository:** [`Borealiscodes/hrd-epistemic-mcp`](https://github.com) (Zero-Dependency Epistemic Tripwire & Consent-Scoped Event DAG)  
-**Dependencies:** **Zero** (Python 3.11+ `stdlib` compiler → single self-contained offline HTML/SVG bundle)  
-**Runtime Footprint:** `< 150 KB` total (air-gapped compatible on ARM64 Termux tablets and desktop browsers with zero map tile servers or cloud tracking)
+> **⚠️ Important Scope & Non-Legal-Advice Notice:**  
+> This repository is an **offline comparative visualization and archival organization tool** maintained personally by the author to structure statutory and treaty texts across active research jurisdictions. Nothing in this codebase, map interface, or JSON registry constitutes formal legal advice or a judicial determination.
 
----
-
-## 🧭 1. Purpose & Problem Statement
-
-When Human Rights Defenders (HRDs), researchers, and survivors document cross-border rights violations—spanning **constructive refoulement**, **procedural exclusion from courts**, **punitive psychiatry**, and **medical or statutory neglect of vulnerable adults**—relevant legal duties are fragmented across four distinct layers:
-
-1. **International Treaty Obligations:** Peremptory norms (*jus cogens*), *UN Convention Against Torture* (UN CAT Articles 3, 13, 14 & General Comment No. 3), *UN Convention on the Rights of Persons with Disabilities* (CRPD Articles 11, 13, 16(4)), *ICCPR*, and the *Istanbul Protocol*.
-2. **Constitutional & Regional Human Rights Frameworks:** Domestic constitutional guarantees of access to courts, bodily integrity, and equality, alongside regional instruments (*European Convention on Human Rights* Articles 3 & 13, *EU Recast Asylum Procedures Directive*, *American Convention on Human Rights*).
-3. **Domestic Non-Refoulement & Protection Statutes:** National asylum, safe-third-country, and humanitarian protection statutes governing non-return and procedural accommodations (e.g., Ireland *International Protection Act 2015*, Canada *Immigration and Refugee Protection Act* § 102(2)).
-4. **Criminal & Civil Neglect / Official Misconduct Statutes:** Domestic criminal and civil provisions governing unlawful detention, deprivation of essential medical care, coercion, and abuse of vulnerable adults or persons with disabilities (e.g., 42 U.S.C. §§ 1983, 1985, 1986; state and national duty-of-care statutes).
-
-**`jurisdiction-law-atlas`** organizes these primary legal texts onto a single, searchable, offline vector world map so researchers can compare statutory duties side-by-side without relying on cloud APIs or unverified LLM summaries.
+* **Current Status:** **Iteration 1 Complete** (*The Canadian Nexus Hinge: August 25 – September 10, 2024*)
+* **Companion Repositories:** [`Borealiscodes/hrd-epistemic-mcp`](https://github.com) · [`Borealiscodes/us-domestic-remedy-exhaustion-stage1`](https://github.com) · [`Borealiscodes/non-dual-holonomy-psp`](https://github.com) · [`Borealiscodes/last-answer-nondual-edition`](https://github.com)
+* **Dependencies:** **Zero** (Python 3.11+ `stdlib` compiler → single `< 25 KB` self-contained offline `index.html`)
+* **Runtime Footprint:** Zero external map tile servers, zero CDNs, zero analytics, and zero network egress.
 
 ---
 
-## 🛠️ 2. Architecture & Offline Guarantees
+## 🧭 1. Core Ethos & Why Iteration 1 Matters
 
-To protect investigator privacy and prevent network surveillance or link rot, the atlas is built as a **zero-egress static compiler**:
+Mainstream human rights dashboards tend to sort the world into comfortable binaries—shading Western constitutional states in cool, reassuring blues while isolating non-Western regimes in red, or tallying formal UN treaty ratifications as if a signature guaranteed domestic protection.
+
+`jurisdiction-law-atlas` takes the opposite approach. It pairs a static, stippled dot-matrix world map with `SHA-256` hash-pinned statutory text to document how nominal rule-of-law democracies drift from peremptory *jus cogens* norms in practice:
+
+* **Exposing the Dualism & Proceduralism Gap:** Counting treaty ratifications masks constitutional dualism, non-self-executing reservations, and domestic procedural barriers (`CPR 3.3(5)`, `Supreme Court Act § 40`, administrative non-docketing). Iteration 1 places black-letter statutory duties (`42 U.S.C. § 1983`, `Conn. Gen. Stat. §§ 17b-112a(b), 53-20`, `IRPA §§ 102(2), 36(1)(b)`, `Canadian Charter § 24(1)`, `VCCR Art. 36`, `UN CAT Art. 3`, `1868 Hostages Act`, `British Nationality Act 1981`) directly beside documented enforcement failures across **`US-CT`**, **`CA-FED`**, **`US-DC`**, and **`UK-GB`**.
+* **Why Static Cartography Succeeds as Witness Literature (*Testimonio*):** An SVG world map cannot force an indifferent clerk to docket a filing or heal state-inflicted trauma. Even in static form, however, a `< 25 KB` self-contained HTML file sealed with `SHA-256` hashes preserves exact statutory citations and cross-border custody timelines against administrative erasure—turning code into a durable counter-archive.
+
+---
+
+## 📚 2. The Eight Preprints & Theoretical Corpus
+
+The legal, technical, and epistemic architecture of this project is documented across eight monographs (`Preprints/01–07` and Preprint 08 in `Canada-Nexus/Visuals/README.md`):
+
+| Monograph | File Path | Focus & Core Argument |
+| :--- | :--- | :--- |
+| **Preprint 01** | `Preprints/01-jurisdictional-capture-and-the-map-fallacy.md` | Maps the multi-jurisdictional statutory chain (`CT`, `CA`, `DC`, `IS`, `MD`, `IE`, `UK`, `ARSIWA`) alongside the forum-capture matrix and the limits of legal cartography. |
+| **Preprint 02** | `Preprints/02-canadian-nexus-and-iterative-mapping.md` | Analyzes the August 25 – September 10, 2024 Canadian border detention nexus hinge (`IRPA § 36(1)(b)`, `Charter § 24(1)`, `VCCR Art. 36`), UN Charter Art. 35 outreach, and *nemo judex* arbitration efforts. |
+| **Preprint 03** | `Preprints/03-iteration1-and-macro-to-micro-bridge.md` | Defines the Iteration 1 macro schema, bridges to a micro-scale geocached companion repository, and establishes survivor-led non-linear sequencing. |
+| **Preprint 04** | `Preprints/04-legal-cartography-and-witness-literature.md` | Contrasts structural statutory cartography with witness literature (*testimonio*), examining how international tribunals evaluate both mediums in transitional justice. |
+| **Preprint 05** | `Preprints/05-offline-svg-namespace-and-edge-verification.md` | Documents ARM64 `Termux` edge deployment, `Ed25519` signing, and W3C SVG DOM namespace verification (`http://w3.org`). |
+| **Preprint 06** | `Preprints/06-satirical-cartography-sonic-resistance-and-coding-as-witness.md` | Examines visual inversion of the *Tyranny Tracker* palette, muted-by-default integer Karplus-Strong national anthem cues (*Rasa-Darśan*), and software construction as witness. |
+| **Preprint 07** | `Preprints/07-from-partial-witness-to-total-stylesheet-void.md` | Diagnoses a cascading CSS rendering failure (`v=12`) as a structural parallel to procedural blocking (`CPR 3.3(5)`) and administrative silence. |
+| **Preprint 08** | `Canada-Nexus/Visuals/README.md` | Compares live Iteration 1 visual captures (`Jankystatic.jpg`–`Jankystatic4.jpg`) against the HRF *Tyranny Tracker* and UN OHCHR Treaty Ratification Map. |
+
+---
+
+## 📂 3. Repository Layout & Edge Quickstart
+
+### Directory Structure
 
 ```text
 jurisdiction-law-atlas/
-├── README.md                      # Scope, Visualization-Only Disclaimer & HRD-MCP Integration
-├── LICENSE                        # MIT License (code) / CC BY 4.0 (curated statutory index)
+├── README.md                    # Project ethos, preprints index, edge SOP & next-stage roadmap
+├── LICENSE                      # MIT License (code) / CC BY 4.0 (curated statutory index & preprints)
+├── index.html                   # Standalone < 25 KB offline stippled dot-matrix SVG map & statutory cards
 ├── data/
-│   └── jurisdictions.json         # Structured, SHA-256 hash-pinned statutory & treaty registry
+│   └── jurisdictions.json       # Unified Iteration 1 registry (US-CT, CA-FED, US-DC, UK-GB)
 ├── tools/
-│   ├── build_atlas.py             # Python 3.11+ stdlib compiler -> single-file offline HTML/SVG map
-│   └── export_mcp_manifest.py     # Exports SHA-256 digests into hrd-epistemic-mcp canon format
-└── dist/
-    └── atlas.html                 # Self-contained interactive world map (zero external requests)
+│   └── build_atlas.py           # Zero-dependency Python 3.11+ stdlib compiler & SHA-256 sealer
+├── tests/
+│   └── test_atlas.py            # Offline unittest suite verifying determinism & zero network egress
+├── Preprints/                   # Monographs 01–07 documenting legal, technical & epistemic architecture
+└── Canada-Nexus/                # Primary corroborating filings, court records & Visuals/ (Preprint 08)
 ```
 
-### Key Technical Invariants
-* **Zero External Map Tiles:** Renders an embedded vector SVG world map with interactive pan/zoom and clickable jurisdiction pins—making **zero network requests** when opened in a browser (`file:///.../dist/atlas.html`).
-* **Multi-Axis Filtering:** Filter jurisdictions and statutes simultaneously by:
-  * **Legal Layer:** `International Treaty` | `Constitutional` | `Non-Refoulement Statute` | `Criminal & Neglect Statute`
-  * **Harm / Duty Domain:** `Non-Refoulement & Safe Third Country` | `Vulnerable Adult & Medical Neglect` | `Access to Courts & Disability Accommodation` | `Redress & Rehabilitation (CAT Art. 14)`
-* **Cryptographic Citation Pinning (`hrd-epistemic-mcp` Bridge):** Every entry in `data/jurisdictions.json` computes a deterministic `SHA-256` hash over `(jurisdiction_id, instrument_title, article_or_section, statutory_text)`. Running `tools/export_mcp_manifest.py` registers those hashes directly into `hrd-epistemic-mcp` so any LLM-assisted drafting workflow rejects fabricated or misquoted statutes (`REFUSE:UNESTABLISHED`).
+### ARM64 `Termux` / Desktop Edge Quickstart
 
----
-
-## 🚀 3. Quickstart (Offline Build)
+To audit or compile the atlas on storage-constrained edge devices without pulling heavy primary-source PDFs from `Canada-Nexus/`:
 
 ```bash
-# 1. Compile data/jurisdictions.json into the standalone offline HTML/SVG map
-python3 tools/build_atlas.py \
-  --input data/jurisdictions.json \
-  --output dist/atlas.html
+# 1. Shallow, blob-filtered sparse clone excluding Canada-Nexus/ PDFs
+git clone --depth 1 --filter=blob:limit=1m --no-checkout git@github.com:Borealiscodes/jurisdiction-law-atlas.git
+cd jurisdiction-law-atlas
+git sparse-checkout set --no-cone '/*' '!/Canada-Nexus/'
+git checkout main
 
-# 2. Export SHA-256 citation manifest for hrd-epistemic-mcp verification
-python3 tools/export_mcp_manifest.py \
-  --input data/jurisdictions.json \
-  --output dist/hrd_mcp_canon_manifest.json
+# 2. Compile index.html & run zero-dependency verification tests
+python3 tools/build_atlas.py
+python3 -m unittest discover -s tests -v
+
+# 3. Serve strictly on loopback (zero LAN/external exposure)
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
 ---
 
-## ⚖️ 4. Licenses & Attribution
+## 🛰️ 4. Next Stage: Micro-Scale Geocached & Survivor-Vignette Companion
 
-* **Compiler & Map UI (`tools/*.py`, `dist/atlas.html`):** MIT License
-* **Curated Statutory & Treaty Index (`data/jurisdictions.json`):** Creative Commons Attribution 4.0 International (CC BY 4.0)
-* **Epistemic Verification Spine:** Designed to pair with [`Borealiscodes/hrd-epistemic-mcp`](https://github.com)
+With the macro-scale sovereign baseline established in Iteration 1, the next milestone moves to a dedicated **micro-scale companion repository** operating at facility and human resolution—built on a **non-linear, survivor-led schedule**:
+
+* **Exact Facility & Transit Geocaching:** Coordinates, custody durations, and court-transport edges across **Connecticut State Police Troop H Barracks**, **Hartford County Correctional Center**, **Garner Correctional Institution**, the **Bradley (`BDL`) → Detroit (`DTW`) → Montréal (`YUL`)** air corridor, and **Laval Immigration Holding Centre**.
+* **Free-Form Survivor Vignettes (*Testimonio*):** Unedited narrative scenes and sensory reconstructions preserved without forcing lived trauma into rigid legalistic templates, hash-pinned via `hrd-epistemic-mcp`.
+* **Automated Statutory Record Requests:** Facility-linked generators for **Connecticut FOIA** (`Conn. Gen. Stat. § 1-200`), **U.S. FOIA & Privacy Act** (`5 U.S.C. §§ 552, 552a`), **Canadian ATIP**, and **EU/UK GDPR Subject Access Requests**.
+* **Split-Screen Macro/Micro Viewport & Offline `Piper TTS`:** Adapting [`Borealiscodes/last-answer-nondual-edition`](https://github.com) to pair statutory citations on one pane with survivor vignettes and deterministic offline neural voice synthesis on the other.
+
+---
+
+## ⚖️ 5. Licenses & Epistemic Verification
+
+* **Compiler, Tests & Map Interface (`tools/*.py`, `tests/*.py`, `index.html`):** MIT License
+* **Curated Statutory Index & Preprints (`data/jurisdictions.json`, `Preprints/*.md`, `Canada-Nexus/Visuals/README.md`):** Creative Commons Attribution 4.0 International (CC BY 4.0)
+* **Citation Integrity:** Every statutory entry computes a deterministic `SHA-256` digest over `(jurisdiction_id, code, layer, domain, summary)` for direct verification inside [`Borealiscodes/hrd-epistemic-mcp`](https://github.com).
