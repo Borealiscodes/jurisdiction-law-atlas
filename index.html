@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iteration 1: The Canadian Nexus Hinge — Living Canvas Legal Visualization</title>
+<title>Iteration 1: The Canadian Nexus Hinge — Jurisdiction Law Atlas</title>
 <style>
   :root {
     --bg: #070b19;
@@ -93,6 +93,7 @@
     border-radius: 6px;
     cursor: pointer;
     display: block;
+    touch-action: manipulation;
   }
   .legend {
     display: flex;
@@ -157,7 +158,7 @@
     <div>
       <h1>🗺️ Jurisdiction Law Atlas — Iteration 1: The Canadian Nexus Hinge (Aug 25 – Sep 10, 2024)</h1>
       <div style="color: var(--muted); font-size: 0.84rem;">
-        Living HTML5 Canvas Dot-Matrix Visualization · Auditing Jus Cogens Drift Inside Nominal Democracies
+        Static HTML5 Canvas Dot-Matrix Visualization · Auditing Jus Cogens Drift Inside Nominal Democracies
       </div>
     </div>
     <div class="hash-badge">Manifest SHA-256: 9026e459c3152bcd...</div>
@@ -179,7 +180,7 @@
     <label>Search:
       <input id="searchInput" type="text" placeholder="Filter statute, section, or gap...">
     </label>
-    <button id="toggleAnimBtn" type="button">Pause Pulse</button>
+    <button id="resetBtn" type="button">Reset Filters</button>
   </div>
   <div class="layout">
     <div class="map-pane">
@@ -364,27 +365,31 @@ const ctx = canvas.getContext("2d");
 const jSelect = document.getElementById("jurisdictionSelect");
 const lSelect = document.getElementById("layerSelect");
 const sInput = document.getElementById("searchInput");
-const toggleAnimBtn = document.getElementById("toggleAnimBtn");
+const resetBtn = document.getElementById("resetBtn");
 const detailPane = document.getElementById("detailPane");
 const edgeList = document.getElementById("edgeList");
-let animating = true;
-let phase = 0;
-// Schematic continental polygons (flattened x,y pairs to avoid nested brackets)
+// Schematic continental polygons built from numeric strings (no nested brackets)
 const CONTINENTS = [
-{ color: "#2563eb", pts: [90,75, 310,65, 335,140, 285,195, 220,210, 175,165, 105,130] },
-{ color: "#3b82f6", pts: [255,235, 335,245, 350,350, 295,395, 265,330] },
-{ color: "#38bdf8", pts: [430,85, 565,75, 585,155, 445,165] },
-{ color: "#f43f5e", pts: [445,180, 555,180, 575,320, 495,355, 440,275] },
-{ color: "#e11d48", pts: [585,85, 790,95, 815,215, 635,225, 590,160] },
-{ color: "#38bdf8", pts: [715,285, 815,285, 825,355, 720,360] }
-];
-function pointInFlatPoly(x, y, pts) {
+{ color: "#2563eb", coords: "85,72 315,62 340,142 285,198 218,212 172,165 100,132" },
+{ color: "#3b82f6", coords: "252,235 338,245 352,352 294,398 262,332" },
+{ color: "#38bdf8", coords: "428,82 568,72 588,158 442,168" },
+{ color: "#f43f5e", coords: "442,180 558,180 578,322 494,358 438,275" },
+{ color: "#e11d48", coords: "585,82 795,92 818,218 632,228 588,160" },
+{ color: "#38bdf8", coords: "712,282 818,282 828,358 718,362" }
+].map(c => ({
+color: c.color,
+pts: c.coords.split(" ").map(pair => {
+const parts = pair.split(",");
+return { x: Number(parts.at(0)), y: Number(parts.at(1)) };
+})
+}));
+function pointInPoly(x, y, pts) {
 let inside = false;
-const n = pts.length / 2;
-for (let i = 0, j = n - 1; i < n; j = i++) {
-const xi = pts[i * 2], yi = pts[i * 2 + 1];
-const xj = pts[j * 2], yj = pts[j * 2 + 1];
-const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-6) + xi);
+for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+const pi = pts.at(i);
+const pj = pts.at(j);
+const intersect = ((pi.y > y) !== (pj.y > y)) &&
+(x < (pj.x - pi.x) * (y - pi.y) / ((pj.y - pi.y) || 1e-6) + pi.x);
 if (intersect) inside = !inside;
 }
 return inside;
@@ -393,7 +398,7 @@ const DOT_GRID = [];
 for (let y = 36; y < 415; y += 9) {
 for (let x = 50; x < 855; x += 9) {
 for (const c of CONTINENTS) {
-if (pointInFlatPoly(x, y, c.pts)) {
+if (pointInPoly(x, y, c.pts)) {
 DOT_GRID.push({ x, y, color: c.color });
 break;
 }
@@ -403,7 +408,8 @@ break;
 function drawCanvas() {
 ctx.fillStyle = "#050814";
 ctx.fillRect(0, 0, canvas.width, canvas.height);
-ctx.strokeStyle = "rgba(56, 189, 248, 0.06)";
+// Subtle graticule
+ctx.strokeStyle = "rgba(56, 189, 248, 0.07)";
 ctx.lineWidth = 1;
 for (let gx = 90; gx < 900; gx += 90) {
 ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 440); ctx.stroke();
@@ -411,9 +417,10 @@ ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 440); ctx.stroke();
 for (let gy = 88; gy < 440; gy += 88) {
 ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(900, gy); ctx.stroke();
 }
+// Stippled dot-matrix world backdrop
 for (const d of DOT_GRID) {
 ctx.fillStyle = d.color;
-ctx.globalAlpha = 0.72;
+ctx.globalAlpha = 0.78;
 ctx.beginPath();
 ctx.arc(d.x, d.y, 2.3, 0, Math.PI * 2);
 ctx.fill();
@@ -421,6 +428,7 @@ ctx.fill();
 ctx.globalAlpha = 1.0;
 const nodeById = Object.fromEntries(ATLAS.nodes.map(n => [n.id, n]));
 const selectedJ = jSelect.value;
+// Steady cross-border handoff arcs (no flashing/strobing)
 for (const e of ATLAS.edges) {
 const src = nodeById[e.from];
 const dst = nodeById[e.to];
@@ -430,25 +438,23 @@ const my = Math.min(src.coords.y, dst.coords.y) - 34;
 ctx.save();
 ctx.strokeStyle = "#facc15";
 ctx.lineWidth = 2.2;
-ctx.setLineDash([6, 4]);
-ctx.lineDashOffset = -phase * 0.6;
+ctx.setLineDash("6,4".split(",").map(Number));
 ctx.beginPath();
 ctx.moveTo(src.coords.x, src.coords.y);
 ctx.quadraticCurveTo(mx, my, dst.coords.x, dst.coords.y);
 ctx.stroke();
 ctx.restore();
 }
-const pulse = (Math.sin(phase * 0.08) + 1) * 0.5;
+// Steady glowing jurisdiction pins (zero animation strobe)
 for (const n of ATLAS.nodes) {
 const isHinge = n.id === "CA-FED";
 const isSelected = selectedJ === n.id;
 const baseColor = isHinge ? "#facc15" : "#f43f5e";
-const rOuter = (isSelected ? 18 : 13) + pulse * 6;
-ctx.strokeStyle = baseColor;
-ctx.globalAlpha = 0.35 * (1 - pulse * 0.5);
-ctx.lineWidth = 2;
+ctx.strokeStyle = isSelected ? "#38bdf8" : baseColor;
+ctx.globalAlpha = isSelected ? 0.95 : 0.45;
+ctx.lineWidth = isSelected ? 2.5 : 1.5;
 ctx.beginPath();
-ctx.arc(n.coords.x, n.coords.y, rOuter, 0, Math.PI * 2);
+ctx.arc(n.coords.x, n.coords.y, isSelected ? 15 : 11, 0, Math.PI * 2);
 ctx.stroke();
 ctx.globalAlpha = 1.0;
 ctx.fillStyle = baseColor;
@@ -460,17 +466,13 @@ ctx.lineWidth = 1.5;
 ctx.stroke();
 ctx.font = "bold 11px monospace";
 const labelW = ctx.measureText(n.id).width + 10;
-ctx.fillStyle = "rgba(7, 11, 25, 0.88)";
-ctx.fillRect(n.coords.x + 9, n.coords.y - 9, labelW, 18);
-ctx.strokeStyle = isSelected ? "#38bdf8" : "rgba(148, 163, 184, 0.45)";
+ctx.fillStyle = "rgba(7, 11, 25, 0.92)";
+ctx.fillRect(n.coords.x + 10, n.coords.y - 9, labelW, 18);
+ctx.strokeStyle = isSelected ? "#38bdf8" : "rgba(148, 163, 184, 0.55)";
 ctx.lineWidth = 1;
-ctx.strokeRect(n.coords.x + 9, n.coords.y - 9, labelW, 18);
+ctx.strokeRect(n.coords.x + 10, n.coords.y - 9, labelW, 18);
 ctx.fillStyle = "#f8fafc";
-ctx.fillText(n.id, n.coords.x + 14, n.coords.y + 4);
-}
-if (animating) {
-phase += 1;
-requestAnimationFrame(drawCanvas);
+ctx.fillText(n.id, n.coords.x + 15, n.coords.y + 4);
 }
 }
 function init() {
@@ -498,18 +500,20 @@ const cy = (ev.clientY - rect.top) * scaleY;
 let hit = null;
 for (const n of ATLAS.nodes) {
 const dist = Math.hypot(cx - n.coords.x, cy - n.coords.y);
-if (dist <= 20) { hit = n; break; }
+if (dist <= 22) { hit = n; break; }
 }
 jSelect.value = hit ? hit.id : "ALL";
 renderDetails();
-if (!animating) drawCanvas();
+drawCanvas();
 });
-toggleAnimBtn.addEventListener("click", () => {
-animating = !animating;
-toggleAnimBtn.textContent = animating ? "Pause Pulse" : "Resume Pulse";
-if (animating) drawCanvas();
+resetBtn.addEventListener("click", () => {
+jSelect.value = "ALL";
+lSelect.value = "ALL";
+sInput.value = "";
+renderDetails();
+drawCanvas();
 });
-jSelect.addEventListener("change", () => { renderDetails(); if (!animating) drawCanvas(); });
+jSelect.addEventListener("change", () => { renderDetails(); drawCanvas(); });
 lSelect.addEventListener("change", renderDetails);
 sInput.addEventListener("input", renderDetails);
 renderDetails();
@@ -528,7 +532,7 @@ const textBlob = (st.code + " " + st.summary + " " + st.domain).toLowerCase();
 const queryOk = !q || textBlob.includes(q);
 return layerOk && queryOk;
 });
-if (matchingStatutes.length === 0 && q) return;
+if (matchingStatutes.length === 0 && (q || selectedL !== "ALL")) return;
 const section = document.createElement("div");
 section.className = "card";
 let htmlStr = "" + n.name + " (" + n.id + ")";
