@@ -2,8 +2,10 @@
 
 **Read This First:**
 1. **Visualization & Archival Organization Tool Only:** This repository (`jurisdiction-law-atlas`) is an **offline, comparative legal visualization and indexing tool** designed to organize public constitutional provisions, international human rights treaties, statutory non-refoulement rules, and criminal/civil neglect statutes across jurisdictions.
-2. **Not Legal Advice or Adjudication:** Nothing in this software, its map interface, or its JSON datasets constitutes legal advice, formal legal representation, or a judicial determination of rights or liability. Users facing urgent protection, medical, or asylum proceedings must verify all statutory text against official government gazettes and consult qualified legal counsel where available.
-3. **Human-in-the-Loop (HITL) Epistemic Guardrail:** Consistent with [`Borealiscodes/hrd-epistemic-mcp`](https://github.com), every statutory record is sealed with a `SHA-256` digest so external AI tools can look up exact citations deterministically—halting on `[UNESTABLISHED]` rather than hallucinating legal provisions.
+2. **Active Personal Research Use & Limited Jurisdictional Scope:** This tool is currently maintained and used personally by the author to organize statutory texts relevant to active comparative human rights research. Consequently, **available jurisdictions and statutory entries are currently limited to the specific jurisdictions and legal issues under examination** rather than representing an exhaustive global legal database.
+3. **Not Legal Advice or Adjudication:** Nothing in this software, its map interface, or its JSON datasets constitutes legal advice, formal legal representation, or a judicial determination of rights or liability. Users facing urgent protection, medical, or asylum proceedings must verify all statutory text against official government gazettes and consult qualified legal counsel where available.
+4. **Human-in-the-Loop (HITL) Epistemic Guardrail:** Consistent with [`Borealiscodes/hrd-epistemic-mcp`](https://github.com), every statutory record is sealed with a `SHA-256` digest so external AI tools can look up exact citations deterministically—halting on `[UNESTABLISHED]` rather than hallucinating legal provisions.
+
 
 ---
 
