@@ -2,9 +2,9 @@
 """
 tools/build_atlas.py
 Zero-dependency Python 3.11+ stdlib compiler for `jurisdiction-law-atlas`.
-Reads `data/jurisdictions.json`, computes deterministic SHA-256 citation digests,
-exports an `hrd-epistemic-mcp` compatible canon manifest, and builds a self-contained
-offline interactive SVG world map (`dist/atlas.html`) with zero external requests.
+Compiles `data/jurisdictions.json` into a standalone offline HTML5 <canvas>
+stippled dot-matrix world map (`dist/atlas.html`) and SHA-256 canon manifest
+(`dist/hrd_mcp_canon_manifest.json`) with zero external network requests.
 """
 
 from __future__ import annotations
@@ -78,18 +78,19 @@ def render_html(sealed: dict) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — Offline Legal Visualization</title>
+<title>{title} — Living Canvas Legal Visualization</title>
 <style>
   :root {{
-    --bg: #0f172a;
-    --panel: #1e293b;
-    --border: #334155;
+    --bg: #070b19;
+    --panel: #0e162e;
+    --border: #1e2d52;
     --text: #f8fafc;
     --muted: #94a3b8;
-    --accent: #38bdf8;
-    --warn-bg: #451a03;
-    --warn-border: #d97706;
-    --gap: #f87171;
+    --cyan: #38bdf8;
+    --amber: #facc15;
+    --crimson: #f43f5e;
+    --warn-bg: #2a1205;
+    --warn-border: #f59e0b;
     --ok: #34d399;
   }}
   * {{ box-sizing: border-box; }}
@@ -103,19 +104,19 @@ def render_html(sealed: dict) -> str:
   .banner {{
     background: var(--warn-bg);
     border-bottom: 2px solid var(--warn-border);
-    padding: 12px 20px;
-    font-size: 0.9rem;
+    padding: 10px 18px;
+    font-size: 0.88rem;
   }}
   header {{
-    padding: 16px 20px;
+    padding: 14px 18px;
     border-bottom: 1px solid var(--border);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }}
-  h1 {{ margin: 0; font-size: 1.25rem; }}
+  h1 {{ margin: 0; font-size: 1.2rem; letter-spacing: 0.01em; }}
   .hash-badge {{
     font-family: monospace;
     font-size: 0.78rem;
@@ -126,7 +127,7 @@ def render_html(sealed: dict) -> str:
     color: var(--ok);
   }}
   .controls {{
-    padding: 12px 20px;
+    padding: 10px 18px;
     background: var(--panel);
     border-bottom: 1px solid var(--border);
     display: flex;
@@ -134,40 +135,60 @@ def render_html(sealed: dict) -> str:
     gap: 12px;
     align-items: center;
   }}
-  select, input {{
+  select, input, button {{
     background: var(--bg);
     color: var(--text);
     border: 1px solid var(--border);
     padding: 6px 10px;
     border-radius: 4px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }}
+  button {{ cursor: pointer; }}
+  button:hover {{ border-color: var(--cyan); }}
   .layout {{
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    min-height: calc(100vh - 170px);
+    grid-template-columns: 1.25fr 1fr;
+    min-height: calc(100vh - 165px);
   }}
-  @media (max-width: 900px) {{
+  @media (max-width: 920px) {{
     .layout {{ grid-template-columns: 1fr; }}
   }}
   .map-pane {{
-    padding: 16px;
+    padding: 14px;
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     gap: 12px;
   }}
-  svg {{
+  canvas {{
     width: 100%;
     height: auto;
-    background: #090d16;
+    background: #050814;
     border: 1px solid var(--border);
     border-radius: 6px;
+    cursor: pointer;
+    display: block;
+  }}
+  .legend {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 4px 2px;
+  }}
+  .dot-swatch {{
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
   }}
   .detail-pane {{
-    padding: 16px 20px;
+    padding: 14px 18px;
     overflow-y: auto;
-    max-height: 82vh;
+    max-height: 84vh;
   }}
   .card {{
     background: var(--panel);
@@ -178,20 +199,20 @@ def render_html(sealed: dict) -> str:
   }}
   .tag {{
     display: inline-block;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     padding: 2px 7px;
     border-radius: 999px;
     background: #0284c7;
     color: #fff;
     margin-right: 6px;
   }}
-  .tag.domain {{ background: #475569; }}
+  .tag.domain {{ background: #334155; }}
   .gap-box {{
-    border-left: 3px solid var(--gap);
+    border-left: 3px solid var(--crimson);
     padding-left: 10px;
     margin: 8px 0;
-    color: #fecaca;
-    font-size: 0.9rem;
+    color: #fecdd3;
+    font-size: 0.88rem;
   }}
   .sha {{
     font-family: monospace;
@@ -200,8 +221,6 @@ def render_html(sealed: dict) -> str:
     word-break: break-all;
     margin-top: 6px;
   }}
-  .node-pin {{ cursor: pointer; }}
-  .node-pin:hover circle {{ stroke: #fff; stroke-width: 2.5; }}
 </style>
 </head>
 <body>
@@ -212,7 +231,9 @@ def render_html(sealed: dict) -> str:
   <header>
     <div>
       <h1>🗺️ Jurisdiction Law Atlas — {title}</h1>
-      <div style="color: var(--muted); font-size: 0.85rem;">Air-gapped offline statutory &amp; treaty index (Zero external requests)</div>
+      <div style="color: var(--muted); font-size: 0.84rem;">
+        Living HTML5 Canvas Dot-Matrix Visualization · Auditing Jus Cogens Drift Inside Nominal Democracies
+      </div>
     </div>
     <div class="hash-badge">Manifest SHA-256: {root_hash[:16]}...</div>
   </header>
@@ -233,24 +254,19 @@ def render_html(sealed: dict) -> str:
     <label>Search:
       <input id="searchInput" type="text" placeholder="Filter statute, section, or gap...">
     </label>
+    <button id="toggleAnimBtn" type="button">Pause Pulse</button>
   </div>
   <div class="layout">
     <div class="map-pane">
-      <svg id="worldSvg" viewBox="0 0 900 420" role="img" aria-label="Interactive Jurisdiction Map">
-        <rect x="0" y="0" width="900" height="420" fill="#090d16"/>
-        <!-- Simplified schematic continental silhouettes (zero external tiles) -->
-        <path d="M90,75 L310,65 L335,140 L285,195 L220,210 L175,165 L105,130 Z" fill="#1e293b" stroke="#334155"/>
-        <path d="M255,235 L335,245 L350,350 L295,395 L265,330 Z" fill="#1e293b" stroke="#334155"/>
-        <path d="M430,85 L565,75 L585,155 L445,165 Z" fill="#1e293b" stroke="#334155"/>
-        <path d="M445,180 L555,180 L575,320 L495,355 L440,275 Z" fill="#1e293b" stroke="#334155"/>
-        <path d="M585,85 L790,95 L815,215 L635,225 L590,160 Z" fill="#1e293b" stroke="#334155"/>
-        <path d="M715,285 L815,285 L825,355 L720,360 Z" fill="#1e293b" stroke="#334155"/>
-        <g id="edgesLayer"></g>
-        <g id="nodesLayer"></g>
-      </svg>
+      <canvas id="atlasCanvas" width="900" height="440" aria-label="Interactive Dot-Matrix World Map"></canvas>
+      <div class="legend">
+        <span><i class="dot-swatch" style="background:#38bdf8;"></i>Nominal Democratic Backdrop (Dot Matrix)</span>
+        <span><i class="dot-swatch" style="background:#facc15;"></i>Originating Cross-Border Hinge (CA-FED)</span>
+        <span><i class="dot-swatch" style="background:#f43f5e;"></i>Documented Forum Capture / Jus Cogens Drift Node</span>
+      </div>
       <div class="card">
         <strong>Cross-Border Nexus Handoff Edges (Iteration 1)</strong>
-        <ul id="edgeList" style="margin: 8px 0 0 18px; padding: 0; font-size: 0.9rem;"></ul>
+        <ul id="edgeList" style="margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem;"></ul>
       </div>
     </div>
     <div class="detail-pane" id="detailPane"></div>
@@ -259,111 +275,209 @@ def render_html(sealed: dict) -> str:
 <script>
 const ATLAS = {payload_json};
 
+const canvas = document.getElementById("atlasCanvas");
+const ctx = canvas.getContext("2d");
 const jSelect = document.getElementById("jurisdictionSelect");
 const lSelect = document.getElementById("layerSelect");
 const sInput = document.getElementById("searchInput");
+const toggleAnimBtn = document.getElementById("toggleAnimBtn");
 const detailPane = document.getElementById("detailPane");
-const nodesLayer = document.getElementById("nodesLayer");
-const edgesLayer = document.getElementById("edgesLayer");
 const edgeList = document.getElementById("edgeList");
 
-function init() {{
-  const allOpt = document.createElement("option");
-  allOpt.value = "ALL";
-  allOpt.textContent = "All Iteration 1 Jurisdictions (" + ATLAS.nodes.length + ")";
-  jSelect.appendChild(allOpt);
+let animating = true;
+let phase = 0;
 
-  ATLAS.nodes.forEach(n => {{
-    const opt = document.createElement("option");
-    opt.value = n.id;
-    opt.textContent = n.id + " — " + n.name;
-    jSelect.appendChild(opt);
-  }});
+// Schematic continental polygons for deterministic offline dot-matrix rendering
+const CONTINENTS = [
+  { color: "#2563eb", poly: [[85,72],[315,62],[340,142],[288,198],[218,214],[172,168],[102,132]] },   // North America
+  { color: "#3b82f6", poly: [[255,236],[338,246],[354,356],[296,404],[264,332]] },                 // South America
+  { color: "#38bdf8", poly: [[428,82],[568,72],[588,156],[442,166]] },                             // Europe
+  { color: "#f43f5e", poly: [[444,182],[558,182],[578,326],[494,362],[438,278]] },                 // Africa
+  { color: "#e11d48", poly: [[588,82],[805,94],[825,222],[636,230],[592,162]] },                   // Asia
+  { color: "#38bdf8", poly: [[715,286],[820,286],[830,362],[718,368]] }                            // Australia
+];
 
-  const nodeById = Object.fromEntries(ATLAS.nodes.map(n => [n.id, n]));
-  ATLAS.edges.forEach(e => {{
-    const src = nodeById[e.from];
-    const dst = nodeById[e.to];
-    if (src && dst) {{
-      const line = document.createElementNS("http://w3.org", "line");
-      line.setAttribute("x1", src.coords.x);
-      line.setAttribute("y1", src.coords.y);
-      line.setAttribute("x2", dst.coords.x);
-      line.setAttribute("y2", dst.coords.y);
-      line.setAttribute("stroke", "#f59e0b");
-      line.setAttribute("stroke-width", "2");
-      line.setAttribute("stroke-dasharray", "5,4");
-      edgesLayer.appendChild(line);
-    }}
-    const li = document.createElement("li");
-    li.innerHTML = "<strong>" + e.date + " (" + e.from + " → " + e.to + "):</strong> " + e.label;
-    edgeList.appendChild(li);
-  }});
+function pointInPoly(x, y, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1];
+    const xj = poly[j][0], yj = poly[j][1];
+    const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-6) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
 
-  ATLAS.nodes.forEach(n => {{
-    const g = document.createElementNS("http://w3.org", "g");
-    g.setAttribute("class", "node-pin");
-g.addEventListener("click", () => {{
-jSelect.value = n.id;
+const DOT_GRID = [];
+for (let y = 36; y < 415; y += 9) {
+
+for (let x = 50; x < 855; x += 9) {
+for (const c of CONTINENTS) {
+if (pointInPoly(x, y, c.poly)) {
+DOT_GRID.push({ x, y, color: c.color });
+break;
+}
+}
+}
+}
+function drawCanvas() {
+ctx.fillStyle = "#050814";
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+// Subtle coordinate graticule
+ctx.strokeStyle = "rgba(56, 189, 248, 0.06)";
+ctx.lineWidth = 1;
+for (let gx = 90; gx < 900; gx += 90) {
+ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 440); ctx.stroke();
+}
+for (let gy = 88; gy < 440; gy += 88) {
+ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(900, gy); ctx.stroke();
+}
+// Render stippled dot-matrix continents
+for (const d of DOT_GRID) {
+ctx.fillStyle = d.color;
+ctx.globalAlpha = 0.72;
+ctx.beginPath();
+ctx.arc(d.x, d.y, 2.3, 0, Math.PI * 2);
+ctx.fill();
+}
+ctx.globalAlpha = 1.0;
+const nodeById = Object.fromEntries((n => [, n]));
+const selectedJ = jSelect.value;
+// Render animated cross-border handoff trajectories
+for (const e of ATLAS.edges) {
+const src = nodeById[e.from];
+const dst = nodeById[];
+if (!src || !dst) continue;
+const mx = (src.coords.x + dst.coords.x) * 0.5;
+const my = Math.min(src.coords.y, dst.coords.y) - 34;
+();
+ctx.strokeStyle = "#facc15";
+ctx.lineWidth = 2.2;
+ctx.setLineDash([6, 5]);
+ctx.lineDashOffset = -phase * 0.6;
+ctx.beginPath();
+ctx.moveTo(src.coords.x, src.coords.y);
+ctx.quadraticCurveTo(mx, my, dst.coords.x, dst.coords.y);
+ctx.stroke();
+ctx.restore();
+}
+// Render pulsing beacons on tracked jurisdictions
+const pulse = (Math.sin(phase * 0.08) + 1) * 0.5;
+for (const n of ATLAS.nodes) {
+const isHinge = === "CA-FED";
+const isSelected = selectedJ === ;
+const baseColor = isHinge ? "#facc15" : "#f43f5e";
+const rOuter = (isSelected ? 18 : 13) + pulse * 6;
+ctx.strokeStyle = baseColor;
+ctx.globalAlpha = 0.35 * (1 - pulse * 0.5);
+ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.arc(n.coords.x, n.coords.y, rOuter, 0, Math.PI * 2);
+ctx.stroke();
+ctx.globalAlpha = 1.0;
+ctx.fillStyle = baseColor;
+ctx.beginPath();
+ctx.arc(n.coords.x, n.coords.y, isHinge ? 6.5 : 5.5, 0, Math.PI * 2);
+ctx.fill();
+ctx.strokeStyle = "#050814";
+ctx.lineWidth = 1.5;
+ctx.stroke();
+// Label pill
+ctx.font = "bold 11px monospace";
+const labelW = ctx.measureText().width + 10;
+ctx.fillStyle = "rgba(7, 11, 25, 0.88)";
+ctx.fillRect(n.coords.x + 9, n.coords.y - 9, labelW, 18);
+ctx.strokeStyle = isSelected ? "#38bdf8" : "rgba(148, 163, 184, 0.45)";
+ctx.lineWidth = 1;
+ctx.strokeRect(n.coords.x + 9, n.coords.y - 9, labelW, 18);
+ctx.fillStyle = "#f8fafc";
+ctx.fillText(, n.coords.x + 14, n.coords.y + 4);
+}
+if (animating) {
+phase += 1;
+requestAnimationFrame(drawCanvas);
+}
+}
+function init() {
+const allOpt = document.createElement("option");
+allOpt.value = "ALL";
+allOpt.textContent = "All Iteration 1 Jurisdictions (" + ATLAS.nodes.length + ")";
+jSelect.appendChild(allOpt);
+ATLAS.nodes.forEach(n => {
+const opt = document.createElement("option");
+opt.value = ;
+opt.textContent = + " — " + ;
+jSelect.appendChild(opt);
+});
+ATLAS.edges.forEach(e => {
+const li = document.createElement("li");
+li.innerHTML = "" + + " (" + e.from + " → " + + "): " + e.label;
+edgeList.appendChild(li);
+});
+canvas.addEventListener("click", ev => {
+const rect = canvas.getBoundingClientRect();
+const scaleX = canvas.width / rect.width;
+const scaleY = canvas.height / rect.height;
+const cx = (ev.clientX - rect.left) * scaleX;
+const cy = (ev.clientY - ) * scaleY;
+let hit = null;
+for (const n of ATLAS.nodes) {
+const dist = Math.hypot(cx - n.coords.x, cy - n.coords.y);
+if (dist <= 20) { hit = n; break; }
+}
+jSelect.value = hit ? : "ALL";
 renderDetails();
-}});
-const circle = document.createElementNS("w3.org", "circle");
-circle.setAttribute("cx", n.coords.x);
-circle.setAttribute("cy", n.coords.y);
-circle.setAttribute("r", n.id === "CA-FED" ? "9" : "7");
-circle.setAttribute("fill", n.id === "CA-FED" ? "#f59e0b" : "#38bdf8");
-const label = document.createElementNS("w3.org", "text");
-label.setAttribute("x", n.coords.x + 11);
-label.setAttribute("y", n.coords.y + 4);
-label.setAttribute("fill", "#f8fafc");
-label.setAttribute("font-size", "12");
-label.setAttribute("font-weight", "bold");
-label.textContent = n.id;
-g.appendChild(circle);
-g.appendChild(label);
-nodesLayer.appendChild(g);
-}});
-jSelect.addEventListener("change", renderDetails);
+if (!animating) drawCanvas();
+});
+toggleAnimBtn.addEventListener("click", () => {
+animating = !animating;
+toggleAnimBtn.textContent = animating ? "Pause Pulse" : "Resume Pulse";
+if (animating) drawCanvas();
+});
+jSelect.addEventListener("change", () => { renderDetails(); if (!animating) drawCanvas(); });
 lSelect.addEventListener("change", renderDetails);
 sInput.addEventListener("input", renderDetails);
 renderDetails();
-}}
-function renderDetails() {{
+drawCanvas();
+}
+function renderDetails() {
 const selectedJ = jSelect.value;
 const selectedL = lSelect.value;
 const q = sInput.value.trim().toLowerCase();
 detailPane.innerHTML = "";
-const nodes = ATLAS.nodes.filter(n => selectedJ === "ALL" || n.id === selectedJ);
-nodes.forEach(n => {{
-const matchingStatutes = n.statutes.filter(st => {{
+const nodes = ATLAS.nodes.filter(n => selectedJ === "ALL" || === selectedJ);
+nodes.forEach(n => {
+const matchingStatutes = n.statutes.filter(st => {
 const layerOk = selectedL === "ALL" || st.layer === selectedL;
 const textBlob = (st.code + " " + st.summary + " " + st.domain).toLowerCase();
 const queryOk = !q || textBlob.includes(q);
 return layerOk && queryOk;
-}});
+});
 if (matchingStatutes.length === 0 && q) return;
 const section = document.createElement("div");
 section.className = "card";
-let htmlStr = "" + n.name + " (" + n.id + ")";
+let htmlStr = "" + + " (" + + ")";
 htmlStr += "" + n.role + "";
 htmlStr += "Documented Institutional & Forum Gaps:";
-n.documented_gaps.forEach(g => {{
+n.documented_gaps.forEach(g => {
 htmlStr += "" + g + "";
-}});
+});
 htmlStr += "Indexed Statutory & Treaty Provisions (" + matchingStatutes.length + "):";
-matchingStatutes.forEach(st => {{
+matchingStatutes.forEach(st => {
 htmlStr += "";
 htmlStr += "" + st.layer + "" + st.domain + "";
 htmlStr += "" + st.code + "";
 htmlStr += "" + st.summary + "";
 htmlStr += "SHA-256: " + st.sha256 + "";
 htmlStr += "";
-}});
+});
 section.innerHTML = htmlStr;
 detailPane.appendChild(section);
-}});
-}}
+});
+}
 init();
+
+
 
 """
 def build_all(input_path: Path, html_out: Path, manifest_out: Path) -> dict:
@@ -379,7 +493,7 @@ encoding="utf-8",
 return mcp_manifest
 def main() -> None:
 parser = argparse.ArgumentParser(
-description="Build offline SVG Jurisdiction Law Atlas and SHA-256 MCP manifest."
+description="Build offline HTML5 Canvas Jurisdiction Law Atlas and SHA-256 MCP manifest."
 )
 parser.add_argument(
 "--input", type=Path, default=Path("data/jurisdictions.json")
@@ -409,3 +523,4 @@ indent=2,
 )
 if name == "main":
 main()
+
