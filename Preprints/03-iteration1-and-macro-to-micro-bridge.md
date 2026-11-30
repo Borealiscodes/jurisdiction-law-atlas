@@ -1,4 +1,3 @@
-markdown
 ---
 title: "Preprint 03: Iteration 1 Architecture & The Macro-to-Micro Bridge — From Sovereign Statutory Cartography to Geocached Micro-Chronologies, Survivor Vignettes, and Offline Piper TTS Reconstructions"
 file: "03-iteration1-and-macro-to-micro-bridge.md"
