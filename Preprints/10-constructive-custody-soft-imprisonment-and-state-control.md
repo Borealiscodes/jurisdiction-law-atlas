@@ -86,7 +86,7 @@ Under UNCRPD Article 14(2), states must ensure that persons with disabilities wh
 
 Preprint 10 completes the transition of `Borealiscodes/jurisdiction-law-atlas` from formal jurisdictional mapping to the lived reality of transnational containment:
 
-1. **Physical Detention and Soft Imprisonment Form a Single Continuum:** Prior unlawful incarcerations in Canada and Iceland establish the coercive backdrop against which passport refusal, consular denial, and financial deprivation operate as ongoing constructive custody.
+1. **Physical Detention and Soft Imprisonment Form a Single Continuum:** Prior unlawful incarcerations in Connecticut and Canada establish the coercive backdrop against which passport refusal, consular denial, and financial deprivation operate as ongoing constructive custody.
 2. **GC III Article 14 and UN CAT Article 14 Establish Affirmative Duties:** A state that immobilizes a survivor and knowingly withholds compensation and medical care violates the non-derogable obligation to respect the person and provide for their maintenance and health.
 3. **Neurodivergence and Disclosed Decline Lower the Threshold of Control:** Under UNCRPD Articles 11, 13, 14, and 25, administrative and medical abandonment of a neurodivergent human rights defender constitutes active state coercion and constructive deprivation of liberty.
 
