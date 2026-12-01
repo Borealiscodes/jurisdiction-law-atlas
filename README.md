@@ -1,9 +1,3 @@
-### Corpus Updates & Iterative Versioning Note (Preprints 09–10)
-
-* **Addition of Preprint 10:** Added *Preprint 10: Constructive Custody, Soft Imprisonment, and Transnational State Control — From Geneva Convention III Article 14 to Passport Deprivation and Medical Abandonment* (`10-constructive-custody-soft-imprisonment-and-state-control.md`), extending the theoretical framework of `jurisdiction-law-atlas` to constructive deprivation of liberty, passport/consular denial, and disability-specific state control.
-* **Revision to Preprint 09:** Updated `09-contract-citizenship-deed-poll-and-authority-bias.md` to include the Section 2.2 Erratum & Doctrinal Contextualization Note (clarifying pinpoint paragraph references for the 2022 UN Istanbul Protocol and the analogical scope of international tribunal rules) alongside a Methodological Reflection on procedural formalism, LLM guardrails, and *jus cogens* norms.
-* **Baseline Corpus Preservation (Preprints 01–08):** Due to the iterative construction of this archive as timestamped legal cartography and witness literature (*testimonio*), subsequent theoretical extensions, errata, and reflections introduced in Preprints 09 and 10 are documented forward rather than retroactively reported as additions or edits within the baseline corpus (`Preprints 01–08`), which remain preserved as originally deposited.
-
 # 🗺️ Jurisdiction Law Atlas (`jurisdiction-law-atlas`)
 
 **Offline Stippled Dot-Matrix World Map & `SHA-256` Statutory Index for Constitutional Law, Non-Refoulement, International Treaties, and Vulnerable Adult Neglect Statutes**
@@ -23,6 +17,12 @@ Hedling, B. S. (2026). The Duplicating Machine in the Cellar and the Pocket Tabl
 Hedling, B. S. (2026). Preprint 09: Social-Contract Breach, Unilateral Deed Poll as Legal Instrument and Witness Literature, and Epistemic Authority Bias — From Filártiga (Hostis Humani Generis) to Statutory Hostage Protection (With Primary Deed Poll Instruments). Zenodo. https://doi.org/10.5281/zenodo.24717737
 
 https://github.com/Borealiscodes/edge-sovereign-audit
+
+### Corpus Updates & Iterative Versioning Note (Preprints 09–10)
+
+* **Addition of Preprint 10:** Added *Preprint 10: Constructive Custody, Soft Imprisonment, and Transnational State Control — From Geneva Convention III Article 14 to Passport Deprivation and Medical Abandonment* (`10-constructive-custody-soft-imprisonment-and-state-control.md`), extending the theoretical framework of `jurisdiction-law-atlas` to constructive deprivation of liberty, passport/consular denial, and disability-specific state control.
+* **Revision to Preprint 09:** Updated `09-contract-citizenship-deed-poll-and-authority-bias.md` to include the Section 2.2 Erratum & Doctrinal Contextualization Note (clarifying pinpoint paragraph references for the 2022 UN Istanbul Protocol and the analogical scope of international tribunal rules) alongside a Methodological Reflection on procedural formalism, LLM guardrails, and *jus cogens* norms.
+* **Baseline Corpus Preservation (Preprints 01–08):** Due to the iterative construction of this archive as timestamped legal cartography and witness literature (*testimonio*), subsequent theoretical extensions, errata, and reflections introduced in Preprints 09 and 10 are documented forward rather than retroactively reported as additions or edits within the baseline corpus (`Preprints 01–08`), which remain preserved as originally deposited.
 
 ---
 
