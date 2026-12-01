@@ -6,9 +6,17 @@
 > This repository is an **offline comparative visualization and archival organization tool** maintained personally by the author to structure statutory and treaty texts across active research jurisdictions. Nothing in this codebase, map interface, or JSON registry constitutes formal legal advice or a judicial determination.
 
 * **Current Status:** **Iteration 1 Complete** (*The Canadian Nexus Hinge: August 25 – September 10, 2024*)
-* **Companion Repositories:** [`Borealiscodes/hrd-epistemic-mcp`](https://github.com) · [`Borealiscodes/us-domestic-remedy-exhaustion-stage1`](https://github.com) · [`Borealiscodes/non-dual-holonomy-psp`](https://github.com) · [`Borealiscodes/last-answer-nondual-edition`](https://github.com)
+* **Companion Repositories:** [`Borealiscodes/hrd-epistemic-mcp`](https://github.com/Borealiscodes/hrd-epistemic-mcp) · [`Borealiscodes/us-domestic-remedy-exhaustion-stage1`](https://github.com/Borealiscodes/us-domestic-remedy-exhaustion-stage1) · [`Borealiscodes/non-dual-holonomy-psp`](https://github.com/Borealiscodes/non-dual-holonomy-psp) · [`Borealiscodes/last-answer-nondual-edition`](https://github.com/Borealiscodes/last-answer-nondual-edition)
 * **Dependencies:** **Zero** (Python 3.11+ `stdlib` compiler → single `< 25 KB` self-contained offline `index.html`)
 * **Runtime Footprint:** Zero external map tile servers, zero CDNs, zero analytics, and zero network egress.
+
+** Canonical Academic Anchors & Reference Architecture **
+
+Hedling, B. S. (2026). The Duplicating Machine in the Cellar and the Pocket Tablet: Witness Literature, the White Rose Lineage, and Interactive Counter-Bureaucracy (ndh-mimeograph-engine). Zenodo. https://doi.org/10.5281/zenodo.24559549
+
+Hedling, B. S. (2026). Preprint 09: Social-Contract Breach, Unilateral Deed Poll as Legal Instrument and Witness Literature, and Epistemic Authority Bias — From Filártiga (Hostis Humani Generis) to Statutory Hostage Protection (With Primary Deed Poll Instruments). Zenodo. https://doi.org/10.5281/zenodo.24717737
+
+https://github.com/Borealiscodes/edge-sovereign-audit
 
 ---
 
@@ -87,7 +95,7 @@ With the macro-scale sovereign baseline established in Iteration 1, the next mil
 * **Exact Facility & Transit Geocaching:** Coordinates, custody durations, and court-transport edges across **Connecticut State Police Troop H Barracks**, **Hartford County Correctional Center**, **Garner Correctional Institution**, the **Bradley (`BDL`) → Detroit (`DTW`) → Montréal (`YUL`)** air corridor, and **Laval Immigration Holding Centre**.
 * **Free-Form Survivor Vignettes (*Testimonio*):** Unedited narrative scenes and sensory reconstructions preserved without forcing lived trauma into rigid legalistic templates, hash-pinned via `hrd-epistemic-mcp`.
 * **Automated Statutory Record Requests:** Facility-linked generators for **Connecticut FOIA** (`Conn. Gen. Stat. § 1-200`), **U.S. FOIA & Privacy Act** (`5 U.S.C. §§ 552, 552a`), **Canadian ATIP**, and **EU/UK GDPR Subject Access Requests**.
-* **Split-Screen Macro/Micro Viewport & Offline `Piper TTS`:** Adapting [`Borealiscodes/last-answer-nondual-edition`](https://github.com) to pair statutory citations on one pane with survivor vignettes and deterministic offline neural voice synthesis on the other.
+* **Split-Screen Macro/Micro Viewport & Offline `Piper TTS`:** Adapting [`Borealiscodes/last-answer-nondual-edition`](https://github.com/Borealiscodes/last-answer-nondual-edition) to pair statutory citations on one pane with survivor vignettes and deterministic offline neural voice synthesis on the other.
 
 ---
 
@@ -95,4 +103,4 @@ With the macro-scale sovereign baseline established in Iteration 1, the next mil
 
 * **Compiler, Tests & Map Interface (`tools/*.py`, `tests/*.py`, `index.html`):** MIT License
 * **Curated Statutory Index & Preprints (`data/jurisdictions.json`, `Preprints/*.md`, `Canada-Nexus/Visuals/README.md`):** Creative Commons Attribution 4.0 International (CC BY 4.0)
-* **Citation Integrity:** Every statutory entry computes a deterministic `SHA-256` digest over `(jurisdiction_id, code, layer, domain, summary)` for direct verification inside [`Borealiscodes/hrd-epistemic-mcp`](https://github.com).
+* **Citation Integrity:** Every statutory entry computes a deterministic `SHA-256` digest over `(jurisdiction_id, code, layer, domain, summary)` for direct verification inside [`Borealiscodes/hrd-epistemic-mcp`](https://github.com/Borealiscodes/hrd-epistemic-mcp).
