@@ -18,6 +18,10 @@ license: "Creative Commons Attribution 4.0 International (CC BY 4.0)"
 > **⚠️ Methodological, AI-Scaffolding & Non-Legal-Advice Disclaimer:**  
 > This monograph concludes the theoretical corpus of `Borealiscodes/jurisdiction-law-atlas` and examines contract-law reciprocity, unilateral Deeds Poll, witness literature (*testimonio*), epistemic authority bias, and universal *jus cogens* jurisprudence for comparative research; it is **not** formal legal advice or a judicial determination.
 
+> **Erratum & Doctrinal Contextualization Note (Section 2.2):**  
+> 1. *Citation Precision:* In Section 2.2, the discussion of trauma-related memory fragmentation, solitary confinement, and medication withdrawal in the **UN Istanbul Protocol (2022 Edition)** refers conceptually to **Chapter VI (Psychological Evidence, ¶¶ 540–630)** rather than ¶¶ 185–210 or ¶¶ 290–315 (which address legal frameworks and interview preparation).  
+> 2. *Scope of Analogies:* As noted in the text, the cited international authorities (*Velásquez Rodríguez*, *El-Masri*, ICTY/ICTR Rule 89(C), *Tadić*, *Musema*, and the Istanbul Protocol) govern fact-finding, evidentiary admissibility, and burden-shifting in international human rights and criminal tribunals. Their application in Section 2.2 to unilateral common-law Deeds Poll, ministerial registry enrollment, and civil status declarations represents a normative argument by analogy in comparative legal theory rather than settled domestic civil procedure.
+
 ---
 
 ## Abstract
