@@ -10,7 +10,7 @@
 * **Dependencies:** **Zero** (Python 3.11+ `stdlib` compiler → single `< 25 KB` self-contained offline `index.html`)
 * **Runtime Footprint:** Zero external map tile servers, zero CDNs, zero analytics, and zero network egress.
 
-** Canonical Academic Anchors & Reference Architecture **
+## Canonical Academic Anchors & Reference Architecture
 
 Hedling, B. S. (2026). The Duplicating Machine in the Cellar and the Pocket Tablet: Witness Literature, the White Rose Lineage, and Interactive Counter-Bureaucracy (ndh-mimeograph-engine). Zenodo. https://doi.org/10.5281/zenodo.24559549
 
