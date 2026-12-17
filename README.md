@@ -1,3 +1,12 @@
+### 🕊️ Somatic Sanctuary Pause: Shifting from Micro-Scale Trauma Reconstruction to Multi-Modal Healing
+
+> **Status Note:** Active development of the micro-scale facility geocaching and raw custodial sensory vignettes (`Preprint 03` / `Trauma-Informed-Systems-Design/Sensory/Pain.md`) is **intentionally paused** while the author shifts creative focus toward an uplifting, embodied visual and acoustic sanctuary in [`Borealiscodes/Multi-Modal-Portfolios`](https://github.com) (documented in [`19a-witness-literature-dichotomy-and-embodied-healing-choice.md`](./Preprints/19a-witness-literature-dichotomy-and-embodied-healing-choice.md)).
+
+* **Healing Is Non-Linear:** Building a forensic record across **197 repositories** and **dozens of cross-border legal filings**—while carrying a retaliatory criminal record and having been formerly banned from **29 countries** regardless of the underlying absurdity—does not oblige a survivor to remain perpetually locked inside the sensory reconstruction of solitary confinement cells or mechanical door buzzers. Choosing to pause forensic trauma modeling in favor of two years of original photography, drawings, brief witness captions, and calm (`<= 680 Hz`) pentatonic chimes is an exercise in **survivor-led pacing**, not a retreat from the evidentiary record.
+* **Resisting Exploitation of Rest:** Survivors of state violence and ongoing transnational reprisal are rarely afforded uncontested space to beg for specialized medical care, engage civil society, or rebuild an ordinary life—and even taking time to rest or create gentle art can be mischaracterized or exploited by hostile actors.
+* **Preserving Sovereign Agency:** Refusing to let state-imposed labels, border bans, administrative silence, or chronic pain dictate every hour of attention preserves the core human agency that retaliation seeks to strip away. The macro-scale statutory index (`Iteration 1`) and `SHA-256` witness archives remain intact and verifiable while attention turns toward what brings life, stillness, and dignity.
+
+
 # 🗺️ Jurisdiction Law Atlas (`jurisdiction-law-atlas`)
 
 **Offline Stippled Dot-Matrix World Map & `SHA-256` Statutory Index for Constitutional Law, Non-Refoulement, International Treaties, and Vulnerable Adult Neglect Statutes**
