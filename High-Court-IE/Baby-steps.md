@@ -51,14 +51,18 @@ With a strict ceiling of **€200.00 EUR** at **Currys Ireland (`currys.ie`)**, 
 1. **Hard-Copy Output Capacity:** Printing triplicate High Court bundles (Originating Notice of Motion, Grounding Affidavit, and paginated exhibits—typically 80–200 pages per bundle) without running out of ink mid-filing or paying €35+ per replacement cartridge.
 2. **Visual Display Relief:** Relieving eye strain and screen-editing friction caused by the damaged display on the author's primary development laptop (`ASUS ROG GA401`) and saturated Android pocket tablet.
 
-### 3.1 Four-Option €200 Currys Ireland Triage Matrix
+## 3. The €200 Currys Ireland Decision-Making Matrix (Updated: Zero HDMI Cable Baseline)
 
-| Option | Hardware & Consumables Basket (`currys.ie` Typical Pricing) | Est. Total (EUR) | Page Yield & Ink Risk | Display Relief (`GA401`) | Best Use Case & Verdict |
+Because the author currently owns **no HDMI cable**, the primary development laptop (`ASUS ROG GA401`, whose internal display is broken) is completely blind until connected to an external screen. Within a strict **€200.00 EUR** ceiling at **Currys Ireland (`currys.ie`)**, any workable configuration must solve **both** display connectivity and hard-copy court bundle printing simultaneously.
+
+### 3.1 Four-Option €200 Currys Ireland Triage Matrix (No HDMI Cable)
+
+| Option | Hardware & Consumables Basket (`currys.ie` Typical Pricing) | Est. Total (EUR) | Display Rescue (`GA401`) | Hard-Copy Court Yield | Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Option A: Pure EcoTank Sovereignty** *(Recommended if phone/HDMI TV suffices for editing)* | • **Epson EcoTank ET-2860 / ET-2870** (~€189–€199)<br>• **1× 500-sheet A4 Ream** (~€7)<br>• USB Printer Cable (~€8) | **~€196 – €205** *(Ask Currys to waive €5–€10 delivery / bundle cable under Equal Status Act)* | **~4,500+ black pages** included in-box; zero cartridge lockouts; built-in flatbed scanner for stamped receipts. | **None** (relies on existing screen / HDMI-out to TV). | **Highest long-term legal autonomy.** Best if you can connect your `GA401` via HDMI to an existing room TV/monitor or draft on your tablet and print over USB/Wi-Fi. |
-| **Option B: Mono Laser + Portable Monitor Split** *(Best balanced if `GA401` screen is unusable)* | • **Entry Brother / HP Mono Laser Printer** (~€95–€110)<br>• **15.6" USB-C / HDMI Portable Monitor** (~€80–€95)<br>• **1× 500-sheet A4 Ream** (~€7) | **~€185 – €205** *(Tight fit; requires St. Stephen's Day / Jan sale pricing)* | **~700–1,000 crisp laser pages** on starter toner; toner never dries out; fast 20 ppm text output. | **High** (gives a full 15.6" external screen for `GA401` pleading layout). | **Best all-in-one workstation rescue** if your `GA401` screen prevents formatting court tables and exhibits. |
-| **Option C: Budget Inkjet + Monitor + Bulk Paper** *(High cartridge trap risk)* | • **HP DeskJet / Canon Pixma 3-in-1** (~€55–€65)<br>• **15.6" External Monitor** (~€85–€95)<br>• **3× 500-sheet A4 Reams** (~€21) | **~€165 – €185** | **Danger:** Starter cartridges often empty after **80–120 pages**; replacement ink costs €30–€45. | **High** (15.6" screen included). | **Not recommended** unless printing under 80 pages total, as cartridge exhaustion mid-bundle creates a new bottleneck. |
-| **Option D: Entry Mono Laser + Bulk Paper + Accessories** | • **Entry Mono Laser Printer** (~€99–€115)<br>• **3× 500-sheet A4 Reams** (~€21)<br>• USB-B Cable + Ergonomic Mouse/Stand (~€25) | **~€145 – €165** | **~700–1,000 pages** + 1,500 sheets of A4 paper ready in-house with **~€35–€55 buffer** left over. | **Low** (improves ergonomics only). | **Lowest financial risk**; leaves spare voucher balance for postage/registered mail or replacement toner later. |
+| **Option A: EcoTank + HDMI Cable to Hotel TV** *(Highest ink yield if hotel TV HDMI port is accessible)* | • **Epson EcoTank ET-2860 / ET-2870** (~€189–€199)<br>• **Basic HDMI Cable** (~€8–€10)<br>• **1× 500-sheet A4 Ream** (~€7)<br>• USB Printer Cable (~€8) | **~€200 – €215** *(Requires Currys bundle discount / delivery fee waiver to hit €200.00)* | **Yes** — connects `GA401` directly to the hotel room TV via HDMI. | **~4,500+ black pages** included in-box; built-in scanner for stamped court receipts. | **Best long-term printing independence**, provided the hotel TV has an accessible, unlocked HDMI input. |
+| **Option B: Entry Mono Laser + Portable Monitor (With Cable)** *(Best if hotel TV HDMI is locked or awkward)* | • **Entry Brother / HP Mono Laser Printer** (~€95–€110)<br>• **15.6" Portable Monitor (USB-C/HDMI cable included)** (~€80–€95)<br>• **1× 500-sheet A4 Ream** (~€7) | **~€185 – €205** *(Tight January Sale fit)* | **Yes** — dedicated desk monitor independent of the hotel TV. | **~700–1,000 crisp laser pages** on starter toner; toner never dries out. | **Best ergonomic rescue** if the hotel TV HDMI port is wall-locked or uncomfortable to read. |
+| **Option C: Entry Mono Laser + HDMI Cable + Storage Offload** *(Lowest financial risk + tablet rescue)* | • **Entry Mono Laser Printer** (~€95–€110)<br>• **Basic HDMI Cable** (~€8–€10)<br>• **USB-C Flash Drive / microSD (128GB)** (~€15–€20)<br>• **2× 500-sheet A4 Reams** (~€14)<br>• USB Printer Cable (~€8) | **~€140 – €162** | **Yes** — connects `GA401` to hotel TV via HDMI. | **~700–1,000 pages** + **1,000 sheets A4** + **~€38–€60 spare gift card balance** for future toner. | **Most resilient budget buffer**—solves `GA401` display, Android tablet offload, and court printing with cash left over. |
+| **Option D: Budget Inkjet + HDMI Cable + Bulk Paper** *(Cartridge trap risk)* | • **HP DeskJet / Canon Pixma 3-in-1** (~€55–€65)<br>• **Basic HDMI Cable** (~€8–€10)<br>• **3× 500-sheet A4 Reams** (~€21) | **~€85 – €96** | **Yes** — connects `GA401` to hotel TV via HDMI. | **Warning:** Starter cartridges empty after **80–120 pages**; replacement cartridges cost €30–€45. | **Only viable** if paired immediately with an extra XL black ink cartridge inside the €200 cap. |
 
 ### 3.2 Engineering Recommendation
 * **Choose Option A (Epson EcoTank ET-2860/ET-2870)** if your `ASUS ROG GA401` can output via HDMI to any television/screen in your accommodation or if you can edit PDFs on your tablet—because **4,500 pages of in-box ink** plus a built-in scanner permanently eliminates print-shop dependence for the rest of your litigation.
@@ -91,26 +95,33 @@ By converting a €200 retail voucher into an autonomous home print-and-scan sta
 Under **Section 4 of the Irish Equal Status Acts 2000–2018**, retailers have a statutory obligation to provide reasonable accommodation to customers with disabilities where doing so does not impose more than a nominal cost. The template below can be sent to **Currys Ireland Customer Support / Accessibility Team** (`currys.ie`) to maximize a **€200.00 EUR** voucher/budget for home delivery:
 
 ```text
-Subject: Reasonable Accommodation Request (Equal Status Acts 2000–2018) — Home Delivery & €200 Voucher Bundle for Homebound Customer
+Subject: Reasonable Accommodation & €200 Gift Card Bundle Request (Equal Status Acts 2000–2018) — Homebound Customer
 
 Dear Currys Ireland Accessibility & Customer Support Team,
 
-I am writing to request a simple disability accommodation under the Equal Status Acts 2000–2018 in connection with an essential home-office order I need to place within a strict €200.00 EUR grant/voucher budget.
+I am writing ahead of your 26 December reopening to request reasonable accommodation under the Equal Status Acts 2000–2018 (and your Hidden Disabilities Sunflower accessibility commitment) to place an essential order using a strict €200.00 EUR Currys gift card.
 
-Due to severe agoraphobia (a qualifying disability), I am unable to visit a retail store in person or carry heavy boxes, and I rely on home printing and display equipment to manage urgent medical-care paperwork from home. Because my budget is strictly capped at €200.00 EUR, could your team please assist me with:
+Context & Current Technology Barriers:
+I am an unrepresented, neurodivergent human rights defender staying in temporary hotel accommodation in Dublin. Due to severe agoraphobia (a qualifying disability), I am unable to visit a store in person—even during your Monday–Friday Quiet Time hours—or carry heavy parcels. I am currently preparing urgent High Court medical-care paperwork that the court registry refuses to accept electronically, requiring me to print multi-copy physical bundles in my room.
 
-1. Waiving any standard home-delivery fee on my order and adding clear courier instructions for a quiet, no-contact doorstep drop-off;
-2. Confirming stock and helping me apply a St. Stephen's Day / January sale price or bundle adjustment so my €200.00 EUR voucher covers either:
-   - Option A: An Epson EcoTank refillable printer (e.g., ET-2860 / ET-2870) + 1 ream of A4 paper + a USB printer cable, OR
-   - Option B: An entry mono laser printer + a 15.6" external monitor + 1 ream of A4 paper; and
-3. Confirming how I can complete checkout smoothly using my €200.00 EUR voucher/prepaid balance without portal friction.
+Right now, my computing setup is completely blocked without a few basic parts:
+1. My primary laptop (an ASUS ROG GA401) has a broken internal screen, and because I do not have an HDMI cable, I cannot connect it to the hotel room television; and
+2. My sole working device—a pocket Android tablet—is at near-100% storage capacity with no offload path.
 
-Thank you very much for your understanding and practical support.
+How Your Team Can Help Within My €200.00 EUR Gift Card:
+My hotel reception will gladly accept the courier delivery on my behalf. Could an accessibility specialist or supervisor please help me put together a January Sale / Price Promise basket within my €200.00 EUR gift card covering:
+1. Free home/hotel delivery (waiving any standard delivery fee as a disability accommodation);
+2. An affordable high-yield printer—either an entry Epson EcoTank (if a January Sale / bundle discount brings it within budget) OR an entry mono laser printer—plus 1–2 reams of A4 copy paper and a USB printer cable;
+3. A basic HDMI cable so I can immediately connect my ASUS ROG GA401 laptop to my hotel room TV; and
+4. An inexpensive USB-C flash drive or microSD card (if remaining gift card balance permits) to safely offload my full Android tablet.
 
-Kind regards,
+Please let me know what stock and bundle pricing are available when stores reopen on 26 December so I can complete the order smoothly with my €200.00 EUR gift card. Thank you very much for your time and kindness.
+
+Warm regards,
 Borealis Serenity Hedling
 Dublin, Ireland
 Email: Borealis.Serenity.Hedling@hotmail.com
+
 ```
 
 ---
