@@ -1,6 +1,6 @@
 # Softmax Priors and Purged Dockets: Mechanistic Interpretability of Procedural Gap-Filling, Judicial Record Erasure, and Extraterritorial Rectification Under GDPR Article 16
 
-**Author:** Borealis Serenity Hedling (Legal Name: Jeremy M. Lawson)  
+**Author:** Borealis Serenity Hedling
 **Date:** December 2026  
 **Framework:** Mechanistic Interpretability, Trauma-Informed Systems Design (TISD), & European Data Protection Law  
 
