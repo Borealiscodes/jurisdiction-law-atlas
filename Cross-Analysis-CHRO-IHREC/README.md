@@ -111,7 +111,7 @@ By February 2024, the plaintiff faced compounding crises: active mortgage delinq
 
 | Date | Institutional Forum & Actor | Action / Procedural Directive | Legal & Human Impact on Complainant |
 | :--- | :--- | :--- | :--- |
-| **28 Nov 2022 – 16 Feb 2023** | **DSS** (Dorian Long / Intake) | Removes sworn statement from `W-1DVCash`; narrows proof to police/court/shelter; shreds applicant's account. | Strips plain-text statutory rights under CGS § 17b-112a(b) and destroys corroborating evidence. |
+| **28 Nov 2022 – 16 Feb 2023** | **DSS** (Management Dorian Long / Intake Cristina MacGillis) | Removes sworn statement from `W-1DVCash`; narrows proof to police/court/shelter; shreds applicant's account. | Strips plain-text statutory rights under CGS § 17b-112a(b) and destroys corroborating evidence. |
 | **20 July – 13 Nov 2023** | **DSS** (OLCRAH / Legal) | Grants technical hearing on `W-3016` while upholding manual; refuses CGS § 4-176 declaratory ruling. | Blocks administrative review of P.A. 22-82 while running down the 300-day CHRO clock. |
 | **30 Aug 2023 – Jan 2024** | **OAG & Governor’s Office** | Ignores verbal ADA accommodation requests and Dec 13, 2023 LMHC clinical letter; denies ADA coordinator exists. | Violates ADA Title II effective communication mandates; forces PTSD-triggering written labor. |
 | **23 Feb 2024** | **Hartford Superior Court** (`CV24-5082046`) | Denies *Ex Parte* Temporary Injunction without hearing or notice despite verified emergency pleading. | Leaves complainant exposed to foreclosure and imminent 300-day CHRO filing deadline. |
