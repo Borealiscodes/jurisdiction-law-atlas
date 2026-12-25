@@ -3,7 +3,7 @@
 **Author:** Borealis Serenity Hedling (ORCID: 0009-0004-7968-5707)  
 **Date:** December 2026  
 **Framework:** International Court of Justice (ICJ) Jurisprudence, Transnational Data Protection Law, & Distributed Cryptographic Archiving  
-
+ 
 ---
 
 ## Abstract
