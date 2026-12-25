@@ -1,6 +1,6 @@
 # The "Bare Bones" Funnel and Emergency Denial: Procedural Weaponization, Benevolent Coercion, and State Capture in Connecticut’s Civil Rights Apparatus
 
-**Author:** Borealis Serenity Hedling (Legal Name: Jeremy M. Lawson)  
+**Author:** Borealis Serenity Hedling
 **Date:** December 2026  
 **Framework:** Trauma-Informed Systems Design (TISD) & Normative Institutional Analysis  
 
