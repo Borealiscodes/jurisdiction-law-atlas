@@ -1,5 +1,16 @@
 ### 🕊️ Somatic Sanctuary Pause: Shifting from Micro-Scale Trauma Reconstruction to Multi-Modal Healing
 
+# 🗺️ Jurisdiction Law Atlas
+
+[![Live Interactive Atlas](https://img.shields.io/badge/Live_Atlas-GitHub_Pages-1f6feb?style=for-the-badge&logo=github)](https://borealiscodes.github.io/jurisdiction-law-atlas/)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg?style=for-the-badge)](https://creativecommons.org/licenses/by/4.0/)
+
+> **🟢 Live Deployment Now Available:** Explore the interactive **Iteration 1: The Canadian Nexus Hinge** atlas at **[https://borealiscodes.github.io/jurisdiction-law-atlas/](https://borealiscodes.github.io/jurisdiction-law-atlas/)** *(Pure HTML/CSS Dot-Matrix SVG Atlas · SHA-256 Verified · Muted-by-Default Karplus-Strong Audio)*.
+
+> **⚠️ Visualization, Archival & Comparative Research Tool Only — Not Legal Advice:**  
+> This repository and live atlas are maintained strictly for personal research organization, comparative statutory mapping, and witness-literature (*testimonio*) preservation. Content herein is drafted with commercial LLM assistance acting as an external structural scaffold under human direction and does **not** constitute formal legal advice, legal representation, or a judicial determination.
+
+
 > **Status Note:** Active development of the micro-scale facility geocaching and raw custodial sensory vignettes (`Preprint 03` / `Trauma-Informed-Systems-Design/Sensory/Pain.md`) is **intentionally paused** while the author shifts creative focus toward an uplifting, embodied visual and acoustic sanctuary in [`Borealiscodes/Multi-Modal-Portfolios`](https://github.com/Borealiscodes/Multi-Modal-Portfolios) (documented in [`19a-witness-literature-dichotomy-and-embodied-healing-choice.md`](https://github.com/Borealiscodes/jurisdiction-law-atlas/blob/main/epistemic-notes/19a-witness-literature-dichotomy-and-embodied-healing-choice.md)).
 
 * **Healing Is Non-Linear:** Building a forensic record across **197 repositories** and **dozens of cross-border legal filings**—while carrying a retaliatory criminal record and having been formerly banned from **29 countries** regardless of the underlying absurdity—does not oblige a survivor to remain perpetually locked inside the sensory reconstruction of solitary confinement cells or mechanical door buzzers. Choosing to pause forensic trauma modeling in favor of two years of original photography, drawings, brief witness captions, and calm (`<= 680 Hz`) pentatonic chimes is an exercise in **survivor-led pacing**, not a retreat from the evidentiary record.
