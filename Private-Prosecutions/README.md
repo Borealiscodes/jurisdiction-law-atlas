@@ -315,3 +315,7 @@ Synthesizing the legal mechanisms across **Turns 1 through 5** demonstrates why 
 #### Procedural Rules, International Treaties & Forensic Standards
 * *Civil Procedure Rules 1998* (England & Wales), r. 1.1, r. 3.3(5), and *Practice Direction 1A (Participation of Vulnerable Parties or Witnesses)*.
 * *Criminal Procedure Rules* (England & Wales), Part 3 (Case Management) and r. 7.2.
+- *European Convention on Human Rights*, Nov. 4, 1950, 213 U.N.T.S. 221, Arts. 3, 6(1), 13.
+- *Maryland Rules*, Rules 1-325, 4-211, 15-701, 16-904, 16-914.
+- *United Nations Convention Against Torture and Other Cruel, Inhuman or Degrading Treatment or Punishment*, Dec. 10, 1984, 1465 U.N.T.S. 85, Arts. 4, 5, 6(2), 7(1), 12, 13, 14.
+- *United Nations Office of the High Commissioner for Human Rights (OHCHR)*, *Istanbul Protocol: Manual on the Effective Investigation and Documentation of Torture and Other Cruel, Inhuman or Degrading Treatment or Punishment* (2022 ed., HR/P/PT/8/Rev.2).
