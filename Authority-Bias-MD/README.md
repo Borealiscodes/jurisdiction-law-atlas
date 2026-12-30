@@ -117,12 +117,14 @@ Together, closed police dockets at home and "Neither Confirm Nor Deny" exemption
 
 ## 6. Pathways to Redress: Co-Response Reform and International Conciliation
 
-Dismantling the cycle of coercive police transport, closed administrative records, and downstream epistemic bias requires parallel structural interventions: domestic statutory reforms that eliminate police handcuffing and "phantom dockets" at the point of crisis, paired with international conciliation and oversight mechanisms when domestic immunities and dualism block courtroom review.
+Dismantling the cycle of coercive police transport, closed administrative records, and downstream epistemic bias requires parallel structural interventions: binding domestic statutory reforms that eliminate police handcuffing and "phantom dockets" at the point of crisis, paired with international conciliation and oversight mechanisms when domestic immunities and dualism block courtroom review.
 
-### 1. Domestic Statutory Reform: Mobile Crisis Co-Response and Docket Transparency
-Recent legislative momentum in Maryland—exemplified by **House Bill 860 (2026)** (the Arnaud and Magruder Memorial Act, effective October 1, 2026, amending `Md. Code, Health-Gen. §§ 10-623 and 10-624`)—demonstrates growing legislative recognition that handcuffing individuals in mental health crisis in the rear of police cruisers causes severe, preventable trauma. To fulfill **UNCAT Articles 12–14** and **2022 Istanbul Protocol** standards, domestic jurisdictions should enact four concrete reforms:
+### 1. Domestic Statutory Reform: Overcoming Discretionary Gaps and "Phantom Dockets"
+Recent legislative proposals in Maryland—most notably **House Bill 860 (2026)** (*Petitions for Emergency Evaluation – Arnaud and Magruder Memorial Act*)—illustrate both the growing recognition of coercive transport harms and the persistent limits of incremental legislation. Although HB 860 passed the Maryland House of Delegates in March 2026 before stalling in Senate committee without enactment, its underlying text reveals two critical structural flaws: first, its proposed amendments to `Md. Code, Health-Gen. §§ 10-623 and 10-624(a)` address **court-reviewed lay petitions** rather than direct peace-officer petitions executed without judicial review under `§ 10-622(b)(1)(ii)`; and second, the bill uses permissive language—merely *authorizing* peace officers to follow best practices or be joined by a mobile crisis team—thereby preserving wide police discretion to handcuff and transport cooperative patients.
 
-1. **Mandatory Non-Police Mobile Crisis Co-Response (`Health-Gen. §§ 10-623, 10-624`):** Establish a binding statutory presumption requiring trauma-informed EMS and mobile crisis clinicians—rather than armed transportation police—to transport cooperative individuals voluntarily requesting emergency medical aid, strictly prohibiting handcuffs absent documented, imminent physical violence.
+To fulfill **UNCAT Articles 12–14** and **2022 Istanbul Protocol** standards, domestic jurisdictions must move beyond permissive, lay-petition-only bills and enact four binding reforms:
+
+1. **Mandatory Non-Police Mobile Crisis Co-Response (`Health-Gen. §§ 10-622 to 10-624`):** Replace permissive police discretion with a binding statutory mandate requiring trauma-informed EMS and mobile crisis clinicians—rather than armed transportation police—to transport cooperative individuals voluntarily requesting emergency medical aid, strictly prohibiting handcuffs absent documented, imminent physical violence.
 2. **Abolishing "Phantom Dockets" (`Form CC-DC-013`):** Amend `Md. Code, Health-Gen. § 10-622(b)(1)(ii)` to require every peace-officer Emergency Evaluation Petition (and mandatory Peace Officer Certification, `Form CC-DC-014`) to be transmitted electronically to the District Court clerk within 24 hours, generating a confidential yet auditable judicial docket number so detention records cannot remain sealed exclusively in closed police custody.
 3. **Enforceable Istanbul Protocol Audit Duties in Clinical and Licensing Boards:** Require hospital emergency departments, psychiatric facilities, and state licensing boards (such as the Maryland Board of Physicians and Board of Social Workers) to audit primary dispatch and border records whenever a patient reports cross-border trauma or statutory violations—prohibiting clinicians from relying on unverified police forms to pathologize non-linear trauma disclosures or withhold advance directives and legal mail.
 4. **Disability-Accessible Notice and Electronic Service (`ADA Title II`):** Codify electronic email filing and service as a mandatory reasonable accommodation under Title II of the Americans with Disabilities Act (`42 U.S.C. § 12132`; `28 C.F.R. § 35.160`) for Tort Claims Act notices (`Md. Code, State Gov't § 12-106`) and freedom-of-information requests (`MPIA`), alongside statutory tolling during psychiatric hospitalization or cross-border displacement.
@@ -137,7 +139,7 @@ When domestic courts remain closed behind sovereign immunities, non-self-executi
 ---
 
 ## Conclusion
-When a facially incomplete peace-officer evaluation form strips away cross-border *refoulement* context and replaces voluntary medical aid with police handcuffs, the resulting record distorts every institution that touches the survivor afterward. By insulating defective police records inside "phantom dockets," shielding state actors behind heightened gross-negligence and Tort Claims Act notice barriers, and leaving clinicians unaccountable to the **2022 UN Istanbul Protocol**, domestic systems convert administrative opacity into structural impunity. Reconciling domestic crisis response and civil procedure with international human rights law requires mandatory mobile crisis co-response, judicial docketing of every coercive evaluation petition, enforceable forensic record audits, and accessible international conciliation pathways under UNCAT Articles 12–14.
+When a facially incomplete peace-officer evaluation form strips away cross-border *refoulement* context and replaces voluntary medical aid with police handcuffs, the resulting record distorts every institution that touches the survivor afterward. By insulating defective police records inside "phantom dockets," shielding state actors behind heightened gross-negligence and Tort Claims Act notice barriers, leaving wide police discretion intact even in proposed reforms, and failing to hold clinicians to the **2022 UN Istanbul Protocol**, domestic systems convert administrative opacity into structural impunity. Reconciling domestic crisis response and civil procedure with international human rights law requires mandatory mobile crisis co-response, judicial docketing of every coercive evaluation petition, enforceable forensic record audits, and accessible international conciliation pathways under UNCAT Articles 12–14.
 
 ---
 
@@ -148,7 +150,7 @@ When a facially incomplete peace-officer evaluation form strips away cross-borde
 * *Medellín v. Texas*, 552 U.S. 491 (2008).
 * *Questions relating to the Obligation to Prosecute or Extradite (Belgium v. Senegal)*, Judgment, ICJ Reports 2012, p. 422.
 * Americans with Disabilities Act (ADA) Title II, 42 U.S.C. § 12132; 28 C.F.R. § 35.160.
-* Arnaud and Magruder Memorial Act, House Bill 860 (Md. 2026) (amending Md. Code, Health-Gen. §§ 10-623, 10-624).
+* *Petitions for Emergency Evaluation (Arnaud and Magruder Memorial Act)*, House Bill 860, 2026 Reg. Sess. (Md. 2026) (unenacted; proposing amendments to Md. Code, Health-Gen. §§ 10-623, 10-624(a)).
 * British Nationality Act 1981; Criminal Justice Act 1988, ss. 134–135; Freedom of Information Act 2000, s. 23(5); Prosecution of Offences Act 1985, s. 6(1) (United Kingdom).
 * Maryland Declaration of Rights, Arts. 24, 47.
 * Maryland Medical Protocols for Emergency Medical Services (EMS), Protocol 2.6.
@@ -158,4 +160,5 @@ When a facially incomplete peace-officer evaluation form strips away cross-borde
 * Permanent Court of Arbitration (PCA), *Optional Conciliation Rules* & *Arbitration Rules*.
 * United Nations, *Istanbul Protocol: Manual on the Effective Investigation and Documentation of Torture and Other Cruel, Inhuman or Degrading Treatment or Punishment* (2022 Edition), ¶¶ 185–210, 290–315.
 * UN Convention Against Torture (UNCAT), Arts. 12, 13, 14; UN Convention on the Rights of Persons with Disabilities (UNCRPD), Art. 13.
+* 18 U.S.C. § 2340A.
 * 18 U.S.C. § 2340A.
