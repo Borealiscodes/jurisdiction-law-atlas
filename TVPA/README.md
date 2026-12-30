@@ -1,7 +1,7 @@
 # The Transatlantic Immunity Divide: The U.S. Torture Victim Protection Act, *Jus Cogens* Liability, and Comparative Redress Under UNCAT Article 14
 
-**Author:** [Your Name / Affiliation]  
-**Date:** December 2026  
+**Author:** Borealis Serenity Hedling 
+**Date:** December 30, 2026  
 **Keywords:** Torture Victim Protection Act (TVPA), *Samantar v. Yousuf*, *Jones v. United Kingdom*, *Jus Cogens*, Sovereign Immunity, UNCAT Article 14, *Pro Se* Litigation  
 
 ---
