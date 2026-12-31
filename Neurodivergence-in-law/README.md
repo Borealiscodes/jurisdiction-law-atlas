@@ -55,7 +55,7 @@ judge acting as a "cog" within a larger institutional apparatus, rejecting a cla
 technical pleading defect or an improperly formatted fee waiver is experienced as professional
 neutrality. To the vulnerable human rights defender seeking protection from state harm,
 however, the state’s deployment of its vast legal apparatus to crush a substantive grievance
-over minor technicalities registers as calculated cruelty.
+over minor technicalities is a form of calculated cruelty.
 
 ### 2.2 Dehumanization as Administrative Virtue
 Within Weber’s "Iron Cage" (*Stahlhartes Gehäuse*), human suffering must be translated into
