@@ -28,11 +28,11 @@ Across democratic jurisdictions, individuals with strong justice sensitivity, mo
 a commitment to systemic accountability—traits frequently associated with autism, ADHD, and
 broader neurodivergence—often emerge as persistent whistleblowers and human rights
 defenders. However, when these advocates bring rights-based claims before administrative
-tribunals or courts, their substantive allegations of state misconduct rarely reach an evidentiary
+tribunals or courts, their substantive attestations of state misconduct rarely reach an evidentiary
 hearing.
 
 Instead, a recurring institutional pattern emerges: the focus of the proceeding shifts rapidly from
-the alleged human rights violation to the demeanor, cognitive style, and procedural compliance
+the attested human rights violation to the demeanor, cognitive style, and procedural compliance
 of the defender. To understand why state institutions consistently respond to neurodivergent
 advocacy in ways that appear disproportionate and cruel, it is necessary to look beyond
 individual judicial bias and examine the foundational sociological and jurisprudential
