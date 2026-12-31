@@ -114,7 +114,11 @@ extended processing time, or clear structural guidance—their filings are dismi
 threshold (e.g., for "failure to state a claim").
 Through formalism, the court exercises raw coercive power—silencing a whistleblower and
 imposing financial or filing sanctions—while maintaining the clean, objective posture that its
-hands were simply tied by "the rules." ## 5. The Intersection: A Three-Stage Pipeline of Exclusion
+hands were simply tied by "the rules." 
+
+---
+
+## 5. The Intersection: A Three-Stage Pipeline of Exclusion
 When Weberian bureaucracy, Realist demeanor bias, and CLS power dynamics converge,
 neurodivergent human rights defenders face a predictable three-stage pipeline of institutional
 exclusion:
