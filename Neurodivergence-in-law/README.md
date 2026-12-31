@@ -34,8 +34,7 @@ hearing.
 Instead, a recurring institutional pattern emerges: the focus of the proceeding shifts rapidly from
 the attested human rights violation to the demeanor, cognitive style, and procedural compliance
 of the defender. To understand why state institutions consistently respond to neurodivergent
-advocacy in ways that appear disproportionate and cruel, it is necessary to look beyond
-individual judicial bias and examine the foundational sociological and jurisprudential
+advocacy in ways that are systematically disproportionate and cruel, it is necessary to look beyond individual judicial bias and examine the foundational sociological and jurisprudential
 architectures of the modern state.
 
 ## 2. Weber’s Bureaucratic Machine and the "Iron Cage"
