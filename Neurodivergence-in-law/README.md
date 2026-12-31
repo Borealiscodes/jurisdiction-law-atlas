@@ -1,5 +1,4 @@
-# The Iron Cage of Neurotypicality: Bureaucratic Rationality, Legal Formalism, and the
-Pathologization of Neurodivergent Human Rights Defenders
+# The Iron Cage of Neurotypicality: Bureaucratic Rationality, Legal Formalism, and the Pathologization of Neurodivergent Human Rights Defenders
 **Author:** Borealis Serenity Hedling witn Google Gemini assistance 
 **Date:** December 2026
 **Status:** Working Paper / Preprint
