@@ -123,17 +123,12 @@ When Weberian bureaucracy, Realist demeanor bias, and CLS power dynamics converg
 neurodivergent human rights defenders face a predictable three-stage pipeline of institutional
 exclusion:
 
+
 | Stage | Mechanism | Theoretical Lens | Impact on the Defender |
 | :--- | :--- | :--- | :--- |
-| **1. Friction** | Rigid timelines, sensory-hostile courtrooms, and neurotypical communication
-norms create immediate barriers. | **Weberian Bureaucracy** (Formal Rationality) | The
-defender experiences acute cognitive load, burnout, or minor technical missteps. |
-| **2. Pathologization** | Stress responses, literal speech, and persistent justice-seeking are
-misread as mental instability or hostility. | **Legal Realism** (Judicial Intuition & Bias) | The
-defender loses credibility; focus shifts from state misconduct to the defender's psychology. |
-| **3. Erasure** | Early procedural dismissals and filing restrictions terminate the case before
-evidence is ever examined. | **Critical Legal Studies** (Formalism as Power) | The state
-institution is fully insulated; the official record portrays the exclusion as neutral law. |
+| **1. Friction** | Rigid timelines, sensory-hostile courtrooms, and neurotypical communication norms create immediate barriers. | **Weberian Bureaucracy** (Formal Rationality) | The defender experiences acute cognitive load, burnout, or minor technical missteps. |
+| **2. Pathologization** | Stress responses, literal speech, and persistent justice-seeking are misread as mental instability or hostility. | **Legal Realism** (Judicial Intuition & Bias) | The defender loses credibility; focus shifts from state misconduct to the defender's psychology. |
+| **3. Erasure** | Early procedural dismissals and filing restrictions terminate the case before evidence is ever examined. | **Critical Legal Studies** (Formalism as Power) | The state institution is fully insulated; the official record portrays the exclusion as neutral law. |
 
 ---
 
